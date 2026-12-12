@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="ko" class="light" style="color-scheme: light only;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light only" />
+  <meta name="theme-color" content="#F9F1CE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#F9F1CE" media="(prefers-color-scheme: dark)" />
+  <title>결혼식에 초대합니다</title>
+
+  <!-- 검색엔진 노출 제한 (불특정 다수 검색 및 색인·이미지 수집 차단) -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <meta name="Yeti" content="noindex, nofollow" />
+  <meta name="Daumoa" content="noindex, nofollow" />
+
+  <!-- Open Graph (카카오톡 / SNS 직접 링크 공유 시 미리보기 카드용) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="결혼식에 초대합니다" />
+  <meta property="og:description" content="2027.03.28 일요일 오후 12시 | 베스트웨스턴 프리미어 강남" />
+  <meta property="og:image" content="assets/couple-cutout.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase Compat SDK (실시간 공유 방명록 및 익명 인증용) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- 서체 조합 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sansKr: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            dodum: ['"Gowun Dodum"', '"Pretendard"', 'sans-serif'],
+            en: ['"Cormorant Garamond"', 'serif'],
+            handKo: ['"Gaegu"', 'cursive'],
+            handEn: ['"Caveat"', 'cursive'],
+            bubble: ['"Quicksand"', '"Pretendard"', 'sans-serif'],
+          },
+          colors: {
+            paperWhite: '#FFFFFF',
+            paperGray: '#FDF8E2',
+            slotGray: '#F7EBC4',
+            outerBg: '#F9F1CE',
+            ink: '#1E1E1E',
+            bodyInk: '#333333',
+            mutedInk: '#756E58',
+            subtleInk: '#9B937B',
+            hairline: '#EDE2B8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       [디자인 시스템 - 연노랑 버전 & 다크모드 완전 차단]
+       - 부드러운 연노랑 종이 질감(#FDF8E2)과 순백색(#FFFFFF)의 교차 섹션 레이아웃
+       - 기기/브라우저 다크모드(삼성 인터넷·카카오톡 인앱·사파리·크롬) 강제 반전 차단
+       ========================================================================== */
+    :root, html, body, main, section, footer, div, button, a, input, textarea, svg {
+      color-scheme: light only !important;
+      forced-color-adjust: none !important;
+      -webkit-forced-color-adjust: none !important;
+    }
+
+    :root {
+      --bg-outer: #F9F1CE;
+      --bg-cream: #FDF8E2;
+      --bg-white: #FFFFFF;
+      --text-ink: #1E1E1E;
+      --text-body: #333333;
+      --text-muted: #756E58;
+      --text-subtle: #9B937B;
+      --border-hairline: #EDE2B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F9F1CE !important;
+      color: #1E1E1E !important;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #F9F1CE !important;
+      background-image: linear-gradient(to bottom, #F9F1CE, #F9F1CE);
+      color: #1E1E1E !important;
+      overflow-x: hidden;
+    }
+
+    /* 순백색 영역 (브라우저 강제 다크모드 반전 방어용 단색 그라데이션 병행) */
+    .force-light-white {
+      background-color: #FFFFFF !important;
+      background-image: linear-gradient(to bottom, #FFFFFF, #FFFFFF);
+      color: #1E1E1E !important;
+    }
+
+    /* 모이티 시그니처 연노랑 종이 질감 배경 */
+    .bg-mytemp-gray {
+      background-color: #FDF8E2 !important;
+      background-image:
+        radial-gradient(rgba(180, 155, 85, 0.065) 1px, transparent 0),
+        radial-gradient(rgba(180, 155, 85, 0.04) 1px, transparent 0),
+        linear-gradient(to bottom, #FDF8E2, #FDF8E2) !important;
+      background-size: 18px 18px, 18px 18px, 100% 100%;
+      background-position: 0 0, 9px 9px, 0 0;
+      color: #1E1E1E !important;
+    }
+
+    /* 시스템/브라우저 다크모드 설정 무시 및 원래 색상 고정 */
+    @media (prefers-color-scheme: dark) {
+      :root, html, body {
+        color-scheme: light only !important;
+        background-color: #F9F1CE !important;
+        background-image: linear-gradient(to bottom, #F9F1CE, #F9F1CE) !important;
+        color: #1E1E1E !important;
+      }
+      main, .force-light-white {
+        background-color: #FFFFFF !important;
+        background-image: linear-gradient(to bottom, #FFFFFF, #FFFFFF) !important;
+        color: #1E1E1E !important;
+      }
+      .bg-paperWhite:not(:hover) {
+        background-color: #FFFFFF !important;
+      }
+      .bg-paperGray {
+        background-color: #FDF8E2 !important;
+      }
+      .bg-slotGray {
+        background-color: #F7EBC4 !important;
+      }
+      .bg-mytemp-gray {
+        background-color: #FDF8E2 !important;
+      }
+      .text-ink {
+        color: #1E1E1E !important;
+      }
+      .text-bodyInk {
+        color: #333333 !important;
+      }
+      .text-mutedInk {
+        color: #756E58 !important;
+      }
+      .text-subtleInk {
+        color: #9B937B !important;
+      }
+      .border-hairline {
+        border-color: #EDE2B8 !important;
+      }
+    }
+
+    /* 상단 스크롤 진행 바 */
+    #scrollProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.08s linear;
+    }
+
+    /* ==========================================================================
+       스크롤 리빌(Scroll Reveal) 애니메이션
+       ========================================================================== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.97) translateY(14px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.06s; }
+    .stagger-2 { transition-delay: 0.12s; }
+    .stagger-3 { transition-delay: 0.18s; }
+    .stagger-4 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-up, .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* 에셋 가이드 토글 */
+    .slot-guide-hint {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    body.show-asset-guide .slot-guide-hint {
+      opacity: 1;
+    }
+
+    /* BGM 음파 애니메이션 */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .bgm-bar {
+      transform-origin: bottom;
+      animation: soundWave 1.1s ease-in-out infinite;
+    }
+    .bgm-paused .bgm-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.35);
+    }
+
+    /* ==========================================================================
+       [상단 히어로 타이틀 애니메이션 - 누끼 + 말풍선 + 21개 집 도트]
+       ========================================================================== */
+    .house-dot {
+      opacity: 0;
+      transform: scale(0.35);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.16s ease-out, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .house-dot.dot-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @keyframes dotTwinkleTwice {
+      0%   { opacity: 1; transform: scale(1); }
+      22%  { opacity: 0.18; transform: scale(0.78); }
+      48%  { opacity: 1; transform: scale(1.32); }
+      72%  { opacity: 0.18; transform: scale(0.78); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .house-dot.dot-twinkle {
+      opacity: 1;
+      animation: dotTwinkleTwice 0.72s ease-in-out forwards;
+    }
+
+    .sticker-bubble .sticker-frame-b {
+      opacity: 0;
+    }
+    .sticker-bubble.is-frame-b .sticker-frame-a {
+      opacity: 0;
+    }
+    .sticker-bubble.is-frame-b .sticker-frame-b {
+      opacity: 1;
+    }
+    .sticker-bubble text {
+      font-family: 'Quicksand', 'Pretendard', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       [처음 화면 유리창 닦듯이 지그재그로 걷히는 효과]
+       ========================================================================== */
+    @keyframes heroBlurClear {
+      0% {
+        filter: blur(13px);
+        opacity: 0.72;
+      }
+      100% {
+        filter: blur(0px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes frostZigzagWipe {
+      0% {
+        stroke-dashoffset: 2700;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes frostOverlayFadeOut {
+      0%, 78% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .hero-blur-target {
+      animation: heroBlurClear 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+      filter: blur(13px);
+      opacity: 0.72;
+    }
+
+    .hero-frost-overlay {
+      animation: frostOverlayFadeOut 2.55s ease-out 0.25s forwards;
+    }
+
+    .frost-wipe-stroke {
+      stroke-dasharray: 2700;
+      stroke-dashoffset: 2700;
+      animation: frostZigzagWipe 2.15s cubic-bezier(0.32, 0.04, 0.24, 1) 0.25s forwards;
+    }
+
+    /* 갤러리 하단 썸네일 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==========================================================================
+       [스토리 사진(story-01, story-02, story-03) 상하 페더(Feather) & 그라데이션 페이드 + 블러 효과]
+       ========================================================================== */
+    .story-feather-photo {
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.32) 8%,
+        rgba(0, 0, 0, 0.85) 17%,
+        #000000 25%,
+        #000000 75%,
+        rgba(0, 0, 0, 0.85) 83%,
+        rgba(0, 0, 0, 0.32) 92%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.32) 8%,
+        rgba(0, 0, 0, 0.85) 17%,
+        #000000 25%,
+        #000000 75%,
+        rgba(0, 0, 0, 0.85) 83%,
+        rgba(0, 0, 0, 0.32) 92%,
+        transparent 100%
+      );
+    }
+
+    .story-feather-edge-top {
+      background: linear-gradient(
+        to bottom,
+        rgba(253, 248, 226, 0.96) 0%,
+        rgba(253, 248, 226, 0.45) 55%,
+        rgba(253, 248, 226, 0) 100%
+      );
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      -webkit-mask-image: linear-gradient(to bottom, #000000 0%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000000 0%, transparent 100%);
+    }
+
+    .story-feather-edge-bottom {
+      background: linear-gradient(
+        to top,
+        rgba(253, 248, 226, 0.96) 0%,
+        rgba(253, 248, 226, 0.45) 55%,
+        rgba(253, 248, 226, 0) 100%
+      );
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      -webkit-mask-image: linear-gradient(to top, #000000 0%, transparent 100%);
+      mask-image: linear-gradient(to top, #000000 0%, transparent 100%);
+    }
+
+    /* 아코디언 부드러운 개폐 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(30, 30, 30, 0.18);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1E1E1E]/10">
+
+  <!-- ==========================================================================
+       [1] 중앙 설정 영역 (WEDDING_CONFIG)
+       ========================================================================== -->
+  <script>
+    // 개인정보 무단 스크래핑 방지용 런타임 디코더
+    const _d = (arr) => String.fromCharCode(...arr.map((v, i) => v ^ (0x5A + (i % 5))));
+
+    const WEDDING_CONFIG = {
+      // 실제 사진 업로드 후 false로 변경하면 빈 프레임 파일명 힌트가 숨겨집니다.
+      SHOW_ASSET_GUIDE: true,
+
+      // 예식 일시 (2027년 3월 28일 일요일 오후 12시)
+      weddingDateISO: "2027-03-28T12:00:00+09:00",
+      dateDisplayKo: "2027년 3월 28일 일요일 오후 12시",
+      dateDisplayHero: "2027.03.28 일요일 오후 12시",
+
+      // 신랑 & 신부 정보 (성함·연락처 인코딩 보호)
+      groom: {
+        lastName: _d([50990]),
+        firstName: _d([51190, 48659]),
+        fullName: _d([50990, 51191, 48660]),
+        enFullName: _d([22, 30, 25, 125, 20, 31, 26, 30, 20, 16]),
+        relation: "아들",
+        phone: _d([106, 106, 108, 112, 106, 106, 111, 109, 112, 103, 107, 98, 110]),
+        father: {
+          name: _d([50990, 50979, 54788]),
+          phone: _d([106, 106, 108, 112, 102, 111, 98, 111, 112, 103, 107, 98, 110])
+        },
+        mother: {
+          name: _d([48235, 49735, 50809]),
+          phone: _d([106, 106, 108, 112, 103, 105, 98, 106, 112, 103, 107, 98, 110])
+        },
+      },
+      bride: {
+        lastName: _d([44570]),
+        firstName: _d([54863, 51611]),
+        fullName: _d([44570, 54862, 51612]),
+        enFullName: _d([17, 18, 17, 125, 22, 3, 30, 19, 19, 25, 16, 18]),
+        relation: "딸",
+        phone: _d([106, 106, 108, 112, 109, 98, 108, 104, 112, 109, 110, 106, 104]),
+        father: null,
+        mother: {
+          name: _d([51070, 54879]),
+          phone: _d([106, 106, 108, 112, 108, 110, 98, 111, 112, 109, 110, 106, 104])
+        },
+      },
+      coupleEnFooter: _d([16, 26, 25, 31, 23, 20, 123, 122, 125, 22, 3, 14, 18, 26, 20, 19]),
+
+      // 모시는 글
+      greetingTitle: "소중한 분들을 초대합니다",
+      greetingLines: [
+        "있는 그대로를 사랑하고 서로의 존재를 감사하며,",
+        "곁에 있을 때 가장 나다운 모습이 되게하는 사람과",
+        "앞으로의 모든 계절을 함께 하고자 합니다.",
+        "",
+        "그 시작의 순간을 따뜻한 마음으로",
+        "축하해 주시면 감사하겠습니다."
+      ],
+
+      // 예식장 및 교통 안내 (베스트웨스턴 프리미어 강남 호텔: 서울 강남구 봉은사로 139)
+      venue: {
+        name: "베스트웨스턴 프리미어 강남 호텔",
+        hall: "",
+        address: "서울특별시 강남구 봉은사로 139",
+        tel: _d([106, 105, 113, 107, 106, 109, 111, 113, 111, 110, 106, 107]),
+        naverMapUrl: "https://map.naver.com/v5/search/%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94",
+        kakaoMapUrl: "https://map.kakao.com/link/map/%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94,37.50656,127.03152",
+        transport: {
+          subway: [
+            "9호선 · 신분당선 신논현역\n3번 또는 4번 출구 도보 약 5분",
+            "9호선 언주역\n8번 출구 도보 약 5분"
+          ],
+          bus: [
+            "간선 141, 242, 3412\n지선 3422, 6411",
+            "'논현동고개' 또는 '신논현역 · 교보타워사거리'\n정류장 하차 후 도보 3~5분"
+          ],
+          parking: [
+            "베스트웨스턴 프리미어 강남 호텔 내 주차장\n(하객 무료 주차 지원)",
+            "※ 호텔 내 주차장은 기계식 주차장으로 운영됩니다.",
+            "주말 교통 혼잡이 예상되오니\n가급적 대중교통 이용을 권장드립니다."
+          ]
+        }
+      },
+
+      // ★ Firebase 실시간 방명록 설정 (연동 완료)
+      firebaseConfig: {
+        apiKey: "AIzaSyD9eDrQl7z5w-PfqRHPcWi0HLxMKliGF94",
+        authDomain: "invitation-guestbook.firebaseapp.com",
+        projectId: "invitation-guestbook",
+        storageBucket: "invitation-guestbook.firebasestorage.app",
+        messagingSenderId: "758793190599",
+        appId: "1:758793190599:web:0738294d95149dda7692e2",
+        measurementId: "G-WPS6FBW333"
+      },
+      guestbookCollection: "guestbook",
+
+      // ★ 하객스냅 비공개 Google Drive 업로드 웹 앱 URL (페이지에 노출하지 않고 서버 폴더에만 저장)
+      guestSnapUploadUrl: "https://script.google.com/macros/s/AKfycbwnFDTPWkqr-dHNexnyfVd7kTZXJ8otuZmUkLaXc_M258wkOV1PLZ4IHU-6ZNnSCHy0/exec",
+
+      // 계좌번호 정보 (예금주·계좌번호 인코딩 보호 — 추후 실제 은행명과 계좌번호로 수정 가능)
+      accounts: {
+        groom: [
+          {
+            role: "신랑",
+            bank: "은행명",
+            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            holder: _d([50990, 51191, 48660])
+          },
+          {
+            role: "신랑 아버지",
+            bank: "은행명",
+            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            holder: _d([50990, 50979, 54788])
+          },
+          {
+            role: "신랑 어머니",
+            bank: "은행명",
+            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            holder: _d([48235, 49735, 50809])
+          }
+        ],
+        bride: [
+          {
+            role: "신부",
+            bank: "은행명",
+            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            holder: _d([44570, 54862, 51612])
+          },
+          {
+            role: "신부 어머니",
+            bank: "은행명",
+            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            holder: _d([51070, 54879])
+          }
+        ]
+      },
+
+      // 에셋 파일 경로 정의 (GitHub 레포지토리의 assets/ 폴더에 동일 파일명으로 업로드)
+      assets: {
+        bgm: "assets/bgm.mp3",
+        coupleCutout: { path: "assets/couple-cutout.png", label: "assets/couple-cutout.png" },
+        coupleIntro: { path: "assets/couple-intro.jpg", label: "assets/couple-intro.jpg" },
+        storyM01: { path: "assets/story_m-01.png", label: "assets/story_m-01.png" },
+        storyM02: { path: "assets/story_m-02.png", label: "assets/story_m-02.png" },
+        storyM03: { path: "assets/story_m-03.png", label: "assets/story_m-03.png" },
+        storyM04: { path: "assets/story_m-04.png", label: "assets/story_m-04.png" },
+        story01: { path: "assets/story-01.jpg", label: "assets/story-01.jpg" },
+        story02: { path: "assets/story-02.jpg", label: "assets/story-02.jpg" },
+        story03: { path: "assets/story-03.png", label: "assets/story-03.png" },
+        naverMap: { path: "assets/naver-map.png", label: "assets/naver-map.png" },
+        betweenPhoto: { path: "assets/rsvp-between.jpg", label: "assets/rsvp-between.jpg" },
+        gallery: [
+          { path: "assets/gallery-01.jpg", caption: "01" },
+          { path: "assets/gallery-02.jpg", caption: "02" },
+          { path: "assets/gallery-03.jpg", caption: "03" },
+          { path: "assets/gallery-04.jpg", caption: "04" },
+          { path: "assets/gallery-05.jpg", caption: "05" },
+          { path: "assets/gallery-06.jpg", caption: "06" },
+          { path: "assets/gallery-07.jpg", caption: "07" },
+          { path: "assets/gallery-08.jpg", caption: "08" },
+          { path: "assets/gallery-09.jpg", caption: "09" }
+        ]
+      }
+    };
+  </script>
+
+  <!-- 상단 고정 스크롤 진행률 프로그레스 바 -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-full bg-ink/80"></div>
+  </div>
+
+  <!-- ==========================================================================
+       [2] 모바일 청첩장 본문 (연노랑 ↔ 순백색 교차 배경)
+       ========================================================================== -->
+  <div class="min-h-screen w-full flex justify-center sm:py-8">
+    <main class="force-light-white w-full max-w-[460px] bg-paperWhite min-h-screen sm:min-h-0 sm:shadow-[0_14px_44px_rgba(0,0,0,0.06)] sm:border sm:border-hairline relative overflow-hidden">
+
+      <!-- ======================================================================
+           SECTION 1 [연노랑 배경 #1]: HERO (지그재그 유리창 닦기 효과 + 누끼 + 말풍선)
+           ====================================================================== -->
+      <section id="sec-hero" class="bg-mytemp-gray relative pb-16 text-center overflow-hidden">
+        <!-- 상단 미니멀 플로팅 컨트롤 -->
+        <div class="sticky top-0 z-40 flex items-center justify-between px-4 py-3 pointer-events-none">
+          <button id="guideToggleBtn" type="button" onclick="toggleAssetGuide()"
+            class="pointer-events-auto px-2.5 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-hairline text-[10px] tracking-[0.04em] text-mutedInk transition shadow-2xs">
+            가이드 ON
+          </button>
+
+          <button id="bgmToggleBtn" type="button" onclick="toggleBgm()" aria-label="배경음악 재생 및 일시정지"
+            class="pointer-events-auto bgm-paused flex items-center gap-1.5 px-3 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-hairline text-ink text-[10px] font-en tracking-[0.14em] transition active:scale-95 shadow-2xs">
+            <span class="flex items-end gap-[2px] h-2.5 w-2.5" aria-hidden="true">
+              <span class="bgm-bar w-[1.5px] h-full bg-ink rounded-full" style="animation-delay: 0s;"></span>
+              <span class="bgm-bar w-[1.5px] h-full bg-ink rounded-full" style="animation-delay: 0.25s;"></span>
+              <span class="bgm-bar w-[1.5px] h-full bg-ink rounded-full" style="animation-delay: 0.5s;"></span>
+            </span>
+            <span id="bgmStatusText">BGM OFF</span>
+          </button>
+        </div>
+
+        <!-- 뿌옇게 가려져 있다가 선명해지는 히어로 콘텐츠 영역 -->
+        <div id="heroBlurContent" class="hero-blur-target px-4 sm:px-6 pt-1">
+          <!-- 집 모양 원(21개) 순차 점등 + 스티커 말풍선 + 인물 누끼 이미지 -->
+          <div id="mobileHeroStage" class="relative z-10 w-full max-w-[420px] mx-auto select-none"></div>
+
+          <!-- 에디토리얼 타이틀 블록 -->
+          <div class="relative z-30 mt-10 sm:mt-11 text-center select-none">
+            <p class="font-en text-[11px] sm:text-[11.5px] font-normal tracking-[0.24em] text-[#57534E] uppercase mb-4">
+              WEDDING DAY.
+            </p>
+
+            <div class="space-y-1">
+              <p id="heroGroomEn" class="font-en italic font-normal text-[25px] sm:text-[27px] leading-[1.2] tracking-[0.06em] text-[#22201E] uppercase"></p>
+              <p class="font-en font-normal text-[12px] sm:text-[13px] leading-none text-[#787572] py-1">
+                &amp;
+              </p>
+              <p id="heroBrideEn" class="font-en italic font-normal text-[25px] sm:text-[27px] leading-[1.2] tracking-[0.06em] text-[#22201E] uppercase"></p>
+            </div>
+
+            <div class="mt-7 space-y-1.5 font-dodum text-[13px] sm:text-[13.5px] font-normal tracking-[0.03em] text-[#4A4744]">
+              <p>2027.03.28 일요일 오후 12시</p>
+              <p>베스트웨스턴 프리미어 강남</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 유리창 김 서림을 위에서부터 지그재그로 닦아내는 오버레이 -->
+        <div id="heroFrostOverlay" class="hero-frost-overlay absolute inset-0 z-30 pointer-events-none select-none" aria-hidden="true">
+          <svg viewBox="0 0 460 760" preserveAspectRatio="none" class="w-full h-full">
+            <defs>
+              <filter id="frostSoftEdge" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
+              <mask id="frostZigzagMask">
+                <rect x="0" y="0" width="460" height="760" fill="white" />
+                <path
+                  class="frost-wipe-stroke"
+                  d="M 20,25 L 440,85 L 20,165 L 440,245 L 20,330 L 440,415 L 20,500 L 440,585 L 20,670 L 440,745"
+                  fill="none"
+                  stroke="black"
+                  stroke-width="145"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  filter="url(#frostSoftEdge)"
+                />
+              </mask>
+            </defs>
+            <rect x="0" y="0" width="460" height="760" fill="#FDF8E2" fill-opacity="0.94" mask="url(#frostZigzagMask)" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 2 [흰색 배경 #2]: INVITATION (모시는 글 + 혼주 표기 + 연락하기)
+           ====================================================================== -->
+      <section id="sec-greeting" class="force-light-white bg-paperWhite px-8 sm:px-10 py-16 text-center">
+        <div class="reveal-up mb-8">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            INVITATION
+          </p>
+          <h2 id="greetingTitle" class="font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink">
+            소중한 분들을 초대합니다
+          </h2>
+        </div>
+
+        <div id="greetingBody" class="reveal-up stagger-1 font-dodum text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-bodyInk whitespace-pre-line mb-12">
+        </div>
+
+        <div class="reveal-up stagger-2 py-6 border-y border-hairline space-y-2.5 font-dodum text-[14.5px] sm:text-[15px] tracking-[0.01em]">
+          <div id="groomLineage" class="flex items-center justify-center gap-1.5 text-ink"></div>
+          <div id="brideLineage" class="flex items-center justify-center gap-1.5 text-ink"></div>
+        </div>
+
+        <div class="reveal-up stagger-3 mt-7">
+          <button type="button" onclick="openContactModal()"
+            class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>연락하기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 3 [연노랑 배경 #3]: POLAROID ("We're getting married!")
+           + 3컷 페이드 오버레이 스토리
+           ====================================================================== -->
+      <section id="sec-story" class="bg-mytemp-gray py-20 overflow-hidden">
+        <!-- 폴라로이드 프레임 + "We're getting married!" 손글씨 -->
+        <div class="px-6 sm:px-8">
+          <div class="reveal-scale relative max-w-[340px] mx-auto mb-12 flex items-center justify-center">
+            <div class="font-handEn text-[#5B6D7C] select-none pr-3 text-right leading-tight">
+              <p class="text-[20px] sm:text-[22px] -rotate-6">We're</p>
+              <p class="text-[18px] sm:text-[20px] mt-3 rotate-3 tracking-wider">getting</p>
+            </div>
+
+            <div onclick="triggerSlotPhotoUpload('coupleIntroImg')"
+              class="force-light-white group relative w-[186px] sm:w-[202px] shrink-0 bg-white p-2.5 pb-8 shadow-[0_8px_22px_rgba(0,0,0,0.06)] border border-hairline cursor-pointer transition hover:-translate-y-0.5">
+              <div class="relative w-full aspect-[4/4.6] bg-slotGray rounded-[16px] overflow-hidden flex flex-col items-center justify-center">
+                <img id="coupleIntroImg" alt="폴라로이드 커플 사진"
+                  onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                  onerror="this.style.display='none';"
+                  style="opacity: 0;"
+                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div class="flex flex-col items-center justify-center text-subtleInk px-2 select-none text-center">
+                  <svg class="w-4 h-4 mb-1.5 stroke-[1.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  <span class="font-en text-[10px] tracking-[0.18em] uppercase">POLAROID</span>
+                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-1">couple-intro.jpg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="font-handEn text-[#5B6D7C] select-none pl-3 text-left">
+              <p class="text-[20px] sm:text-[22px] -rotate-12">married!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3컷 스토리 & 페이드 오버레이 문구 영역 -->
+        <div class="w-full mt-10 space-y-12">
+          <!-- 스토리 컷 #1 -->
+          <div class="reveal-up stagger-1 relative w-full">
+            <div class="relative z-20 w-[80%] sm:w-[80%] mr-auto -mb-[116px] sm:-mb-[128px] pl-5 sm:pl-6 flex flex-col items-start gap-0 text-left">
+              <div onclick="triggerSlotPhotoUpload('storyMImg01')" class="relative w-full cursor-pointer flex flex-col items-start justify-center">
+                <img id="storyMImg01" alt="힘든 날엔 편히 기댈 수 있는 사람이 되고,"
+                  onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                  onerror="this.style.display='none';"
+                  style="opacity: 0;"
+                  class="w-full h-auto -mt-2 -mb-6 sm:-mb-7 object-contain object-left block select-none" />
+                <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
+                  <span class="font-handKo text-[14px] text-bodyInk">힘든 날엔 편히 기댈 수 있는 사람이 되고,</span>
+                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-01.png</span>
+                </div>
+              </div>
+
+              <div onclick="triggerSlotPhotoUpload('storyMImg02')" class="relative w-full cursor-pointer flex flex-col items-start justify-center">
+                <img id="storyMImg02" alt="기쁜 날엔 누구보다 크게 함께 웃어줄게"
+                  onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                  onerror="this.style.display='none';"
+                  style="opacity: 0;"
+                  class="w-full h-auto -mt-6 sm:-mt-7 -mb-2 object-contain object-left block select-none" />
+                <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
+                  <span class="font-handKo text-[14px] text-bodyInk">기쁜 날엔 누구보다 크게 함께 웃어줄게</span>
+                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-02.png</span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="triggerSlotPhotoUpload('storyImg01')"
+              id="storySlotBox01"
+              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+              <img id="storyImg01" alt="스토리 사진 1"
+                onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox01').classList.remove('border-y', 'border-dashed', 'border-hairline');"
+                onerror="this.style.display='none';"
+                style="position: absolute; opacity: 0; pointer-events: none;"
+                class="story-feather-photo w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]" />
+              <div class="w-full aspect-[4/3] flex flex-col items-center justify-center text-subtleInk px-3 select-none text-center">
+                <svg class="w-4 h-4 mb-1 stroke-[1.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span class="font-en text-[10px] tracking-[0.18em] uppercase">STORY PHOTO 01</span>
+                <span class="slot-guide-hint font-mono text-[9px] text-mutedInk mt-0.5">assets/story-01.jpg</span>
+              </div>
+              <div class="story-feather-edge-top absolute inset-x-0 top-0 h-14 pointer-events-none"></div>
+              <div class="story-feather-edge-bottom absolute inset-x-0 bottom-0 h-14 pointer-events-none"></div>
+            </div>
+          </div>
+
+          <!-- 스토리 컷 #2 -->
+          <div class="reveal-up stagger-2 relative w-full">
+            <div class="relative z-20 w-[100%] sm:w-[100%] ml-auto -mb-[96px] sm:-mb-[106px] pr-1 sm:pr-1 text-right">
+              <div onclick="triggerSlotPhotoUpload('storyMImg03')" class="relative w-full cursor-pointer flex flex-col items-end justify-center">
+                <img id="storyMImg03" alt="둘이 함께라면 어떤 날도 재미있는 모험일거야! 오래오래 즐겁게 살자 사랑해!"
+                  onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                  onerror="this.style.display='none';"
+                  style="opacity: 0;"
+                  class="w-full h-auto object-contain object-right block select-none" />
+                <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-end justify-center text-subtleInk select-none text-right">
+                  <span class="font-handKo text-[14px] text-bodyInk leading-relaxed">둘이 함께라면 어떤 날도 재미있는 모험일거야!<br />오래오래 즐겁게 살자 사랑해!</span>
+                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-03.png</span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="triggerSlotPhotoUpload('storyImg02')"
+              id="storySlotBox02"
+              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+              <img id="storyImg02" alt="스토리 사진 2"
+                onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox02').classList.remove('border-y', 'border-dashed', 'border-hairline');"
+                onerror="this.style.display='none';"
+                style="position: absolute; opacity: 0; pointer-events: none;"
+                class="story-feather-photo w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]" />
+              <div class="w-full aspect-[4/3] flex flex-col items-center justify-center text-subtleInk px-3 select-none text-center">
+                <svg class="w-4 h-4 mb-1 stroke-[1.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span class="font-en text-[10px] tracking-[0.18em] uppercase">STORY PHOTO 02</span>
+                <span class="slot-guide-hint font-mono text-[9px] text-mutedInk mt-0.5">assets/story-02.jpg</span>
+              </div>
+              <div class="story-feather-edge-top absolute inset-x-0 top-0 h-14 pointer-events-none"></div>
+              <div class="story-feather-edge-bottom absolute inset-x-0 bottom-0 h-14 pointer-events-none"></div>
+            </div>
+          </div>
+
+          <!-- 스토리 컷 #3 (story_m-04 반시계 방향 회전, story-03 가운데 정렬) -->
+          <div class="reveal-up stagger-3 relative w-full">
+            <div class="relative z-20 w-[64%] sm:w-[64%] mr-auto -mb-5 sm:-mb-6 pl-5 sm:pl-6 text-left">
+              <div onclick="triggerSlotPhotoUpload('storyMImg04')"
+                style="transform: rotate(-20deg); transform-origin: center;"
+                class="relative w-full cursor-pointer flex flex-col items-start justify-center -rotate-[30deg] origin-center">
+                <img id="storyMImg04" alt="스토리 말풍선 4"
+                  onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                  onerror="this.style.display='none';"
+                  style="opacity: 0;"
+                  class="w-full h-auto object-contain object-left block select-none" />
+                <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
+                  <span class="font-en text-[10px] tracking-[0.16em] uppercase text-bodyInk">STORY MESSAGE 04</span>
+                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-04.png</span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="triggerSlotPhotoUpload('storyImg03')"
+              id="storySlotBox03"
+              class="group relative z-10 w-[30%] mx-auto border border-dashed border-hairline rounded-lg overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+              <img id="storyImg03" alt="스토리 사진 3"
+                onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox03').classList.remove('border', 'border-y', 'border-dashed', 'border-hairline');"
+                onerror="this.style.display='none';"
+                style="position: absolute; opacity: 0; pointer-events: none;"
+                class="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]" />
+              <div class="w-full aspect-[4/3] flex flex-col items-center justify-center text-subtleInk px-2 select-none text-center">
+                <svg class="w-4 h-4 mb-1 stroke-[1.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span class="font-en text-[9px] tracking-[0.14em] uppercase">STORY 03</span>
+                <span class="slot-guide-hint font-mono text-[8px] text-mutedInk mt-0.5">assets/story-03.png</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 4 [흰색 배경 #4]: 하객스냅 (비공개 Google Drive 전송 - 페이지 노출 없음)
+           ====================================================================== -->
+      <section id="sec-acut" class="force-light-white bg-paperWhite px-8 sm:px-10 py-16 text-center">
+        <div class="reveal-up pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+
+        <h2 class="reveal-up font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink mb-8">
+          하객스냅
+        </h2>
+
+        <!-- 레트로 실버 디카 + 별 스티커 SVG 일러스트 -->
+        <div class="reveal-scale stagger-1 max-w-[205px] mx-auto mb-8 select-none">
+          <svg viewBox="0 0 240 155" class="w-full h-auto drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)]" aria-label="별 스티커가 붙은 레트로 디지털 카메라">
+            <defs>
+              <linearGradient id="camSilverBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F1F1EF" />
+                <stop offset="45%" stop-color="#DCDCD9" />
+                <stop offset="100%" stop-color="#C4C4C0" />
+              </linearGradient>
+              <linearGradient id="lensMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4A4A4A" />
+                <stop offset="50%" stop-color="#191919" />
+                <stop offset="100%" stop-color="#5A5A5A" />
+              </linearGradient>
+              <g id="creamStarSticker">
+                <polygon points="0,-10 2.9,-3.2 10,-2.4 4.6,2.5 6.1,9.5 0,5.8 -6.1,9.5 -4.6,2.5 -10,-2.4 -2.9,-3.2"
+                  fill="#FDF5D2" stroke="#E5D59B" stroke-width="0.9" stroke-linejoin="round" />
+              </g>
+            </defs>
+
+            <rect x="44" y="13" width="26" height="6" rx="3" fill="#D5D5D2" stroke="#B6B6B2" stroke-width="1" />
+            <rect x="16" y="18" width="208" height="122" rx="18" fill="url(#camSilverBody)" stroke="#B7B7B3" stroke-width="1.4" />
+            <rect x="20" y="22" width="200" height="114" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2" />
+
+            <rect x="96" y="31" width="16" height="12" rx="3" fill="#232323" />
+            <circle cx="122" cy="37" r="3" fill="#2A2A2A" />
+            <rect x="136" y="29" width="66" height="16" rx="4" fill="#F8F9FA" stroke="#A6A6A2" stroke-width="1.2" />
+            <line x1="142" y1="33" x2="196" y2="33" stroke="#D4D6D8" stroke-width="1.2" />
+            <line x1="142" y1="37" x2="196" y2="37" stroke="#D4D6D8" stroke-width="1.2" />
+            <line x1="142" y1="41" x2="196" y2="41" stroke="#D4D6D8" stroke-width="1.2" />
+
+            <circle cx="144" cy="88" r="41" fill="#E8E8E6" stroke="#A5A5A1" stroke-width="1.5" />
+            <circle cx="144" cy="88" r="36" fill="url(#lensMetal)" />
+            <circle cx="144" cy="88" r="30" fill="#171717" stroke="#7A7A7A" stroke-width="1.4" />
+            <circle cx="144" cy="88" r="24" fill="#121212" stroke="#D0D0CE" stroke-width="1.2" />
+            <circle cx="144" cy="88" r="16" fill="#0B0B0B" stroke="#4D4D4D" stroke-width="1" />
+            <circle cx="144" cy="88" r="10" fill="#18222C" />
+            <ellipse cx="139" cy="83" rx="4" ry="2.2" transform="rotate(-30 139 83)" fill="#FFFFFF" fill-opacity="0.45" />
+
+            <use href="#creamStarSticker" transform="translate(50, 46) scale(1.25) rotate(-12)" />
+            <use href="#creamStarSticker" transform="translate(79, 57) scale(0.85) rotate(14)" />
+            <use href="#creamStarSticker" transform="translate(38, 76) scale(0.95) rotate(8)" />
+            <use href="#creamStarSticker" transform="translate(75, 86) scale(1.32) rotate(-8)" />
+            <use href="#creamStarSticker" transform="translate(46, 114) scale(1.18) rotate(15)" />
+            <use href="#creamStarSticker" transform="translate(86, 118) scale(0.82) rotate(-18)" />
+            <use href="#creamStarSticker" transform="translate(206, 62) scale(0.75) rotate(10)" />
+            <use href="#creamStarSticker" transform="translate(198, 112) scale(0.78) rotate(-14)" />
+            <use href="#creamStarSticker" transform="translate(212, 124) scale(0.68) rotate(18)" />
+          </svg>
+        </div>
+
+        <div class="reveal-up stagger-2 font-dodum text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-bodyInk space-y-4 mb-14">
+          <p>
+            앞만 보고 걷느라 저희는 미처 보지 못했던<br />
+            그날의 아름다운 순간들이 참 많을 것 같습니다.<br />
+            오늘의 소중한 찰나들을 이곳에 편하게 공유해 주세요.<br />
+          </p>
+        </div>
+
+        <div class="reveal-up stagger-3">
+          <button id="guestSnapUploadBtn" type="button" onclick="triggerGuestSnapUpload()"
+            class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray disabled:opacity-50 text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+            </svg>
+            <span id="guestSnapUploadBtnText">사진 공유하기</span>
+          </button>
+
+          <!-- 업로드 상태 및 비공개 안내 문구 (사진 썸네일은 페이지에 표시하지 않음) -->
+          <p id="guestSnapStatusNote" class="mt-3.5 font-dodum text-[11.5px] text-subtleInk">
+            전달된 사진은 페이지에 공개되지 않고 신랑·신부에게만 안전하게 전달됩니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 5 [연노랑 배경 #5]: CALENDAR (예식 날짜 & 보더리스 캘린더 + D-Day)
+           ====================================================================== -->
+      <section id="sec-calendar" class="bg-mytemp-gray px-8 sm:px-10 py-16 text-center">
+        <div class="reveal-up">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            CALENDAR
+          </p>
+          <h2 id="calendarHeader" class="font-en text-[26px] sm:text-[28px] font-normal tracking-[0.14em] text-ink">
+            2027. 03. 28
+          </h2>
+          <p id="calendarSub" class="font-dodum text-[14px] sm:text-[12px] tracking-[-0.01em] text-mutedInk mt-1.5 mb-10">
+            일요일 오후 12시
+          </p>
+        </div>
+
+        <div class="reveal-up stagger-1 max-w-[320px] mx-auto py-6 border-y border-hairline">
+          <div class="grid grid-cols-7 font-en text-[11px] tracking-[0.16em] text-subtleInk pb-4">
+            <span class="text-[#C86D6D]">S</span>
+            <span>M</span>
+            <span>T</span>
+            <span>W</span>
+            <span>T</span>
+            <span>F</span>
+            <span class="text-[#6B87B8]">S</span>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-y-3 text-[13px] font-sansKr"></div>
+        </div>
+
+        <div class="reveal-up stagger-2 max-w-[300px] mx-auto mt-9">
+          <div class="grid grid-cols-4 divide-x divide-hairline">
+            <div class="px-2">
+              <div id="cdDays" class="font-en text-[24px] font-normal text-ink leading-none">00</div>
+              <div class="font-en text-[9px] tracking-[0.2em] text-subtleInk uppercase mt-2">DAYS</div>
+            </div>
+            <div class="px-2">
+              <div id="cdHours" class="font-en text-[24px] font-normal text-ink leading-none">00</div>
+              <div class="font-en text-[9px] tracking-[0.2em] text-subtleInk uppercase mt-2">HOUR</div>
+            </div>
+            <div class="px-2">
+              <div id="cdMins" class="font-en text-[24px] font-normal text-ink leading-none">00</div>
+              <div class="font-en text-[9px] tracking-[0.2em] text-subtleInk uppercase mt-2">MIN</div>
+            </div>
+            <div class="px-2">
+              <div id="cdSecs" class="font-en text-[24px] font-normal text-mutedInk leading-none">00</div>
+              <div class="font-en text-[9px] tracking-[0.2em] text-subtleInk uppercase mt-2">SEC</div>
+            </div>
+          </div>
+
+          <p id="dDaySummaryText" class="mt-7 font-dodum text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-mutedInk"></p>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 6 [흰색 배경 #6]: GALLERY (단일 카드 스와이프 + 하단 썸네일 미리보기 버튼)
+           ====================================================================== -->
+      <section id="sec-gallery" class="force-light-white bg-paperWhite px-7 sm:px-9 py-16 text-center">
+        <div class="reveal-up mb-8">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            GALLERY
+          </p>
+          <h2 class="font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink">
+            우리의 순간
+          </h2>
+        </div>
+
+        <div class="reveal-scale stagger-1 max-w-[330px] mx-auto">
+          <div id="singleGalleryStage"
+            class="group relative w-full aspect-[3/4] bg-paperGray border border-hairline rounded-xl overflow-hidden select-none shadow-[0_6px_22px_rgba(0,0,0,0.04)]">
+
+            <div id="singleGalleryTrack" class="flex w-full h-full transition-transform duration-300 ease-out"></div>
+
+            <button type="button" onclick="event.stopPropagation(); handleMainGalleryTransparentNav('prev');" aria-label="이전 사진"
+              style="background: transparent !important;"
+              class="absolute inset-y-0 left-0 w-[25%] z-20 bg-transparent border-0 shadow-none outline-none focus:outline-none appearance-none cursor-pointer"></button>
+
+            <button type="button" onclick="event.stopPropagation(); handleMainGalleryTransparentNav('next');" aria-label="다음 사진"
+              style="background: transparent !important;"
+              class="absolute inset-y-0 right-0 w-[25%] z-20 bg-transparent border-0 shadow-none outline-none focus:outline-none appearance-none cursor-pointer"></button>
+          </div>
+
+          <!-- 하단 작은 사진 썸네일 미리보기 버튼 스트립 -->
+          <div id="mainGalleryThumbs" class="flex items-center gap-2 mt-4 py-1 px-0.5 overflow-x-auto no-scrollbar justify-start"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 7 [연노랑 배경 #7]: LOCATION (네이버 지도 캡쳐 이미지 + 바로가기)
+           ====================================================================== -->
+      <section id="sec-location" class="bg-mytemp-gray px-8 sm:px-10 py-16">
+        <div class="reveal-up text-center mb-8">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            LOCATION
+          </p>
+          <h2 id="locVenueTitle" class="font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink mb-2.5">
+            베스트웨스턴 프리미어 강남 호텔
+          </h2>
+          <p id="locAddress" class="font-dodum text-[14px] sm:text-[12px] tracking-[-0.01em] text-mutedInk">서울특별시 강남구 봉은사로 139</p>
+          <p id="locTel" class="font-en text-[12px] tracking-[0.08em] text-subtleInk mt-1"></p>
+
+          <button type="button" onclick="copyVenueAddress()"
+            class="mt-5 inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>주소 복사</span>
+          </button>
+        </div>
+
+        <!-- 네이버 지도 캡쳐 이미지 슬롯 -->
+        <div class="reveal-scale stagger-1 mb-4 relative">
+          <div onclick="handleNaverMapClick()"
+            class="group relative w-full aspect-[16/11] bg-paperWhite border border-hairline rounded-lg overflow-hidden cursor-pointer flex flex-col items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.03)]">
+            <img id="naverMapImg" alt="베스트웨스턴 프리미어 강남 호텔 네이버 지도 약도"
+              onload="this.dataset.hasPhoto='true'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('naverMapZoomBadge').classList.remove('hidden');"
+              onerror="this.style.display='none';"
+              style="opacity: 0;"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            <div class="flex flex-col items-center justify-center text-subtleInk px-5 select-none text-center">
+              <svg class="w-6 h-6 mb-2 stroke-[1.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">NAVER MAP IMAGE</span>
+              <span class="text-[11px] text-mutedInk mt-1">네이버 지도 캡쳐 이미지를 넣어주세요</span>
+              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/naver-map.png</span>
+            </div>
+
+            <span id="naverMapZoomBadge"
+              class="hidden absolute bottom-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-paperWhite/90 border border-hairline text-[10.5px] font-medium text-ink shadow-xs flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm0-10v6m-3-3h6" />
+              </svg>
+              <span>지도 크게 보기</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 네이버 지도 / 카카오맵 버튼 -->
+        <div class="reveal-up stagger-2 flex items-center justify-center gap-2.5 mb-10">
+          <a id="naverMapLink" href="https://map.naver.com" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-[#03C75A] shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>네이버 지도</span>
+          </a>
+          <a id="kakaoMapLink" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-[#D9B826] shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>카카오맵</span>
+          </a>
+        </div>
+
+        <!-- 교통 안내 -->
+        <div id="transitEditorialList" class="reveal-up stagger-3 divide-y divide-hairline border-y border-hairline text-center"></div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 8 [흰색 배경 #8]: 풀블리드 스냅 사진 · 실시간 공유 방명록 (MESSAGE)
+           ====================================================================== -->
+      <section id="sec-guestbook-wrap" class="force-light-white bg-paperWhite pb-16 text-center">
+        <!-- 풀블리드 웨딩 스냅 사진 -->
+        <div class="reveal-scale w-full mb-14">
+          <div onclick="triggerSlotPhotoUpload('betweenRsvpGuestbookImg')"
+            class="group relative w-full aspect-[4/3] bg-paperGray overflow-hidden cursor-pointer flex flex-col items-center justify-center">
+            <img id="betweenRsvpGuestbookImg" alt="웨딩 스냅 사진"
+              onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+              onerror="this.style.display='none';"
+              style="opacity: 0;"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+            <div class="flex flex-col items-center justify-center text-subtleInk px-4 select-none text-center">
+              <svg class="w-5 h-5 mb-1.5 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">PHOTO</span>
+              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/rsvp-between.jpg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 실시간 공유 방명록 (MESSAGE - Firebase Firestore 연동) -->
+        <div id="sec-guestbook" class="reveal-up px-7 sm:px-9">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            MESSAGE
+          </p>
+          <h2 class="font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink mb-2.5">
+            축하 방명록
+          </h2>
+          <p id="guestbookSubText" class="font-dodum text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-mutedInk mb-7"></p>
+
+          <!-- 방명록 카드 리스트 -->
+          <div id="guestbookList" class="space-y-3 text-left">
+            <div class="py-10 px-4 rounded-xl border border-hairline bg-paperWhite text-center text-[12.5px] text-mutedInk">
+              메시지를 불러오는 중입니다...
+            </div>
+          </div>
+
+          <!-- 더보기 버튼 (5개 초과 시 표시) -->
+          <div id="guestbookMoreWrap" class="hidden mt-5 text-center">
+            <button type="button" onclick="loadMoreGuestbook()"
+              class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+              <span id="guestbookMoreText">축하 메시지 더보기</span>
+            </button>
+          </div>
+
+          <!-- 하단 작성하기 버튼 -->
+          <div class="mt-6 text-center">
+            <button type="button" onclick="openGuestbookWriteModal()"
+              class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+              <span>축하 메시지 작성하기</span>
+            </button>
+          </div>
+
+          <!-- Firebase 연결 상태 가이드 힌트 (가이드 ON일 때만 표시) -->
+          <p id="guestbookModeHint" class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-3"></p>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 9 [연노랑 배경 #9]: ACCOUNT (마음 전하실 곳)
+           ====================================================================== -->
+      <section id="sec-account" class="bg-mytemp-gray px-8 sm:px-10 py-16">
+        <div class="reveal-up text-center mb-9">
+          <div class="pixel-motif flex justify-center mb-3" aria-hidden="true"></div>
+          <p class="font-en text-[11px] tracking-[0.26em] text-subtleInk uppercase mb-2.5">
+            ACCOUNT
+          </p>
+          <h2 class="font-dodum text-[18px] sm:text-[19px] font-normal tracking-[-0.01em] text-ink mb-3">
+            마음 전하실 곳
+          </h2>
+          <p class="font-dodum text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-mutedInk">
+            참석이 어려우신 분들을 위해 기재하였습니다.<br />
+            너그러운 마음으로 양해해 주시면 감사하겠습니다.
+          </p>
+        </div>
+
+        <div class="reveal-up stagger-1 space-y-2.5">
+          <div class="border border-hairline rounded-lg bg-paperWhite overflow-hidden">
+            <button type="button" onclick="toggleAccordion('groomAcc')"
+              class="w-full px-5 py-3.5 flex items-center justify-between text-left bg-paperWhite hover:bg-slotGray/60 transition">
+              <span class="font-dodum text-[13.5px] font-normal text-ink">신랑측 계좌번호</span>
+              <svg id="groomAccIcon" class="w-3.5 h-3.5 text-mutedInk transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="groomAcc" class="accordion-content">
+              <div class="accordion-inner bg-paperWhite border-t border-hairline">
+                <div id="groomAccList" class="divide-y divide-hairline px-5"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-hairline rounded-lg bg-paperWhite overflow-hidden">
+            <button type="button" onclick="toggleAccordion('brideAcc')"
+              class="w-full px-5 py-3.5 flex items-center justify-between text-left bg-paperWhite hover:bg-slotGray/60 transition">
+              <span class="font-dodum text-[13.5px] font-normal text-ink">신부측 계좌번호</span>
+              <svg id="brideAccIcon" class="w-3.5 h-3.5 text-mutedInk transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="brideAcc" class="accordion-content">
+              <div class="accordion-inner bg-paperWhite border-t border-hairline">
+                <div id="brideAccList" class="divide-y divide-hairline px-5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 10 [흰색 배경 #10]: SHARE & FOOTER (공유하기 & 콜로폰)
+           ====================================================================== -->
+      <footer class="force-light-white reveal-up bg-paperWhite px-8 sm:px-10 py-14 text-center border-t border-hairline">
+        <div class="flex items-center justify-center gap-2.5 mb-10">
+          <button type="button" onclick="shareInvitation()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>청첩장 공유하기</span>
+          </button>
+          <button type="button" onclick="copyText(window.location.href, '청첩장 링크가 클립보드에 복사되었습니다.')"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+
+        <p id="footerCoupleEn" class="font-en text-[11px] tracking-[0.24em] text-mutedInk uppercase"></p>
+        <p class="font-en italic text-[11px] text-subtleInk mt-1">
+          2027. 03. 28
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- 개별 사진 슬롯 클릭 시 로컬 사진 선택 인풋 -->
+  <input id="slotPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoSelected(this.files[0])" />
+
+  <!-- '사진 공유하기' 다중 사진 선택 인풋 -->
+  <input id="guestSnapInput" type="file" accept="image/*" multiple class="hidden" onchange="handleGuestSnapsSelected(this.files)" />
+
+  <!-- ==========================================================================
+       [3] 모달 컴포넌트 (연락처 / 방명록 작성·삭제 / 지도 확대 / 갤러리 라이트박스 / 토스트)
+       ========================================================================== -->
+
+  <!-- (A) 연락하기 모달 -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="if(event.target===this) closeContactModal()">
+    <div class="force-light-white bg-paperWhite w-full max-w-[360px] rounded-xl p-6 border border-hairline shadow-xl">
+      <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
+        <h3 class="font-dodum text-[16px] font-normal text-ink">축하 연락하기</h3>
+        <button type="button" onclick="closeContactModal()" class="p-1 text-mutedInk hover:text-ink" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="contactModalBody" class="py-4 space-y-5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- (B) 방명록 작성 모달 -->
+  <div id="guestbookWriteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="if(event.target===this) closeGuestbookWriteModal()">
+    <div class="force-light-white bg-paperWhite w-full max-w-[380px] rounded-2xl p-6 border border-hairline shadow-xl text-left">
+      <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
+        <div>
+          <p class="font-en text-[10px] tracking-[0.22em] text-subtleInk uppercase">MESSAGE</p>
+          <h3 class="font-dodum text-[16px] font-normal text-ink">축하 메시지 남기기</h3>
+        </div>
+        <button type="button" onclick="closeGuestbookWriteModal()" class="p-1 text-mutedInk hover:text-ink" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="guestbookForm" onsubmit="submitGuestbookMessage(event)" class="pt-4 space-y-3.5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="gbNameInput" class="block text-[11px] text-mutedInk mb-1">이름</label>
+            <input id="gbNameInput" type="text" maxlength="20" required placeholder="성함을 입력해 주세요"
+              class="w-full px-3 py-2.5 rounded-lg border border-hairline bg-paperGray/55 focus:bg-paperWhite focus:outline-none focus:border-ink text-[13px] text-ink placeholder:text-subtleInk" />
+          </div>
+          <div>
+            <label for="gbPassInput" class="block text-[11px] text-mutedInk mb-1">비밀번호 (삭제용)</label>
+            <input id="gbPassInput" type="password" maxlength="12" required placeholder="숫자·문자 4자리 이상"
+              class="w-full px-3 py-2.5 rounded-lg border border-hairline bg-paperGray/55 focus:bg-paperWhite focus:outline-none focus:border-ink text-[13px] text-ink placeholder:text-subtleInk" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="gbMsgInput" class="text-[11px] text-mutedInk">축하 메시지</label>
+            <span id="gbCharCount" class="text-[10.5px] text-subtleInk font-mono">0 / 300</span>
+          </div>
+          <textarea id="gbMsgInput" rows="4" maxlength="300" required placeholder="신랑 신부에게 따뜻한 축하 메시지를 남겨주세요."
+            oninput="updateGuestbookCharCount()"
+            class="w-full px-3 py-2.5 rounded-lg border border-hairline bg-paperGray/55 focus:bg-paperWhite focus:outline-none focus:border-ink text-[13px] leading-[1.6] text-ink placeholder:text-subtleInk resize-none"></textarea>
+        </div>
+
+        <div class="pt-1 text-center">
+          <button id="gbSubmitBtn" type="submit"
+            class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray disabled:opacity-50 text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>축하 메시지 등록하기</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- (C) 방명록 삭제 확인 모달 -->
+  <div id="guestbookDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="if(event.target===this) closeGuestbookDeleteModal()">
+    <div class="force-light-white bg-paperWhite w-full max-w-[330px] rounded-2xl p-6 border border-hairline shadow-xl text-left">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h3 class="font-dodum text-[15px] font-normal text-ink">메시지 삭제</h3>
+        <button type="button" onclick="closeGuestbookDeleteModal()" class="p-1 text-mutedInk hover:text-ink" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="confirmDeleteGuestbookMessage(event)" class="pt-4 space-y-3.5">
+        <p class="text-[12px] text-mutedInk leading-[1.6]">
+          작성 시 입력하신 비밀번호를 입력해 주세요.
+        </p>
+        <input id="gbDeletePassInput" type="password" maxlength="12" required placeholder="비밀번호 입력"
+          class="w-full px-3 py-2.5 rounded-lg border border-hairline bg-paperGray/55 focus:bg-paperWhite focus:outline-none focus:border-ink text-[13px] text-ink placeholder:text-subtleInk" />
+        <div class="flex items-center justify-center gap-2.5 pt-1">
+          <button type="button" onclick="closeGuestbookDeleteModal()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>취소</span>
+          </button>
+          <button id="gbDeleteConfirmBtn" type="submit"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span>삭제하기</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- (D) 네이버 지도 캡쳐 이미지 확대 보기 모달 -->
+  <div id="mapZoomModal" class="fixed inset-0 z-50 hidden flex-col items-center justify-between bg-black/92 text-white p-0 select-none" onclick="if(event.target===this) closeMapZoomModal()">
+    <div class="w-full flex items-center justify-between py-2.5 px-4 shrink-0">
+      <span class="font-dodum text-xs text-white/85">베스트웨스턴 프리미어 강남 호텔 약도</span>
+      <button type="button" onclick="closeMapZoomModal()" class="p-1.5 text-white/80 hover:text-white" aria-label="닫기">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="w-full flex-1 min-h-0 flex items-center justify-center overflow-auto" onclick="if(event.target===this) closeMapZoomModal()">
+      <img id="mapZoomImg" src="" alt="네이버 지도 확대 보기" class="w-full h-full object-contain block" />
+    </div>
+    <div class="py-3 px-4 shrink-0">
+      <a id="mapZoomNaverBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+        <svg class="w-3.5 h-3.5 text-[#03C75A] shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+        </svg>
+        <span>네이버 지도 앱에서 길찾기</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- (E) 웨딩 갤러리 풀스크린 팝업 라이트박스 -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex-col items-center justify-between bg-black/95 text-white p-0 select-none" onclick="if(event.target===this) closeLightbox()">
+    <div class="w-full flex items-center justify-between py-2.5 px-4 shrink-0">
+      <span id="lightboxCounter" class="font-en text-xs tracking-[0.2em] text-white/70">1 / 9</span>
+      <button type="button" onclick="event.stopPropagation(); closeLightbox();" aria-label="닫기"
+        style="background: transparent !important;"
+        class="p-1.5 rounded-full bg-transparent border-0 text-white/40 hover:text-white/80 transition active:scale-90 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="lightboxTouchArea" class="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden">
+      <img id="lightboxImg" src="" alt="갤러리 확대 보기" class="w-full h-full object-contain" />
+      <div id="lightboxEmptyState" class="hidden flex-col items-center justify-center text-white/60 px-6 text-center">
+        <span id="lightboxEmptyLabel" class="font-en text-xs tracking-[0.2em] uppercase mb-2">GALLERY 01</span>
+        <p class="text-xs text-white/50 mb-4">assets/gallery-01.jpg 업로드 시 표시됩니다</p>
+        <button type="button" onclick="triggerSlotPhotoUpload('galImg_' + currentPhotoIdx)"
+          class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+          <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>사진 불러오기 (미리보기)</span>
+        </button>
+      </div>
+
+      <!-- 좌우 이동 투명 버튼 -->
+      <button type="button" onclick="event.stopPropagation(); handleLightboxTransparentNav('prev');" aria-label="이전 사진"
+        style="background: transparent !important;"
+        class="absolute inset-y-0 left-0 w-[25%] z-20 bg-transparent border-0 shadow-none outline-none focus:outline-none appearance-none cursor-pointer"></button>
+      <button type="button" onclick="event.stopPropagation(); handleLightboxTransparentNav('next');" aria-label="다음 사진"
+        style="background: transparent !important;"
+        class="absolute inset-y-0 right-0 w-[25%] z-20 bg-transparent border-0 shadow-none outline-none focus:outline-none appearance-none cursor-pointer"></button>
+    </div>
+
+    <p class="py-2.5 px-4 text-[11px] text-white/55 shrink-0">좌우로 스와이프하거나 화면 좌우를 터치해 다음 사진을 확인하세요</p>
+  </div>
+
+  <!-- (F) 하단 플로팅 토스트 알림 -->
+  <div id="toastBox" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#191919]/95 text-white text-xs font-normal tracking-[0.02em] shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+    <span id="toastText">복사되었습니다.</span>
+  </div>
+
+  <!-- 숨겨진 실제 BGM 오디오 태그 -->
+  <audio id="realBgmAudio" src="assets/bgm.mp3" loop autoplay preload="auto" playsinline webkit-playsinline></audio>
+
+  <!-- ==========================================================================
+       [4] 인터랙션 & 상단 히어로 & 단일 슬라이드 갤러리 & Firebase 실시간 방명록 스크립트
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       0. 자동화 수집 방지용 기본 보호
+       -------------------------------------------------------------------------- */
+    (function initScraperShield() {
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && (key === 'u' || key === 's')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    /* --------------------------------------------------------------------------
+       1. 상단 히어로 타이틀: 좌우 대칭 대형 집 모양 원(21개) + 스티커 말풍선 루프
+       -------------------------------------------------------------------------- */
+    const FIXED_CUTOUT_TRANSFORM = 'translate(18%, 54%) scale(2)';
+
+    const HOUSE_DOT_COORDS = [
+      { x: 28,  y: 444 },
+      { x: 28,  y: 396 },
+      { x: 28,  y: 348 },
+      { x: 28,  y: 300 },
+      { x: 28,  y: 252 },
+      { x: 28,  y: 204 },
+      { x: 28,  y: 156 },
+      { x: 76,  y: 123 },
+      { x: 124, y: 90  },
+      { x: 172, y: 57  },
+      { x: 220, y: 24  },
+      { x: 268, y: 57  },
+      { x: 316, y: 90  },
+      { x: 364, y: 123 },
+      { x: 412, y: 156 },
+      { x: 412, y: 204 },
+      { x: 412, y: 252 },
+      { x: 412, y: 300 },
+      { x: 412, y: 348 },
+      { x: 412, y: 396 },
+      { x: 412, y: 444 }
+    ];
+
+    function buildHeroIllustrationHTML() {
+      const dotsSvg = HOUSE_DOT_COORDS.map((pt, idx) => `
+        <circle
+          class="house-dot"
+          data-dot-idx="${idx}"
+          cx="${pt.x}"
+          cy="${pt.y}"
+          r="3.3"
+          fill="#FFFFFF"
+          stroke="#2E2E2E"
+          stroke-width="2.1"
+        />
+      `).join('');
+
+      return `
+        <div class="relative w-full aspect-[440/468]">
+          <div class="absolute inset-x-[10%] bottom-[5%] h-[62%] flex items-end justify-center pointer-events-none z-10 overflow-visible">
+            <img src="assets/couple-cutout.png" alt="신랑 신부 인물 누끼 사진"
+              onerror="this.style.display='none';"
+              style="transform-origin: bottom center; transform: ${FIXED_CUTOUT_TRANSFORM};"
+              class="hero-cutout-img max-w-full max-h-full object-contain object-bottom" />
+          </div>
+
+          <svg viewBox="0 0 440 468" class="relative z-20 w-full h-full overflow-visible pointer-events-none" aria-label="집 모양 일러스트와 웨딩 말풍선">
+            <g class="house-dots-group">
+              ${dotsSvg}
+            </g>
+
+            <!-- 왼쪽 말풍선: "Yesss!!!" -->
+            <g class="sticker-bubble" transform="translate(106, 158)">
+              <g class="sticker-frame-a" transform="rotate(-1.8)">
+                <polygon points="-38,-11 -16,-23 18,-21 38,-9 36,9 24,16 32,26 16,17 -18,16 -39,5"
+                  fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.4" stroke-linejoin="round" />
+                <text x="0" y="1.5" text-anchor="middle" font-size="13" fill="#222222">Yesss!!!</text>
+              </g>
+              <g class="sticker-frame-b" transform="translate(1.2, -1) rotate(2.1)">
+                <polygon points="-39,-9 -14,-24 20,-20 37,-7 35,11 23,17 33,27 15,16 -20,17 -38,3"
+                  fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.4" stroke-linejoin="round" />
+                <text x="0" y="1.5" text-anchor="middle" font-size="13" fill="#222222">Yesss!!!</text>
+              </g>
+            </g>
+
+            <!-- 오른쪽 말풍선: "Will you marry me?" -->
+            <g class="sticker-bubble" transform="translate(340, 192)">
+              <g class="sticker-frame-a" transform="rotate(1.6)">
+                <polygon points="-44,-13 -16,-28 25,-26 45,-12 42,11 18,20 -14,20 -28,33 -23,19 -45,5"
+                  fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.4" stroke-linejoin="round" />
+                <text x="0" y="-8.5" text-anchor="middle" font-size="12" fill="#222222">Will you</text>
+                <text x="0" y="5.5" text-anchor="middle" font-size="12" fill="#222222">marry me?</text>
+              </g>
+              <g class="sticker-frame-b" transform="translate(-1.2, 1) rotate(-2.2)">
+                <polygon points="-45,-11 -14,-29 27,-25 44,-10 41,13 16,21 -13,19 -29,34 -22,18 -44,3"
+                  fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.4" stroke-linejoin="round" />
+                <text x="0" y="-8.5" text-anchor="middle" font-size="12" fill="#222222">Will you</text>
+                <text x="0" y="5.5" text-anchor="middle" font-size="12" fill="#222222">marry me?</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    function initHeroAnimations() {
+      const mobileStage = document.getElementById('mobileHeroStage');
+      if (mobileStage) mobileStage.innerHTML = buildHeroIllustrationHTML();
+
+      let isFrameB = false;
+      setInterval(() => {
+        isFrameB = !isFrameB;
+        document.querySelectorAll('.sticker-bubble').forEach((el) => {
+          el.classList.toggle('is-frame-b', isFrameB);
+        });
+      }, 450);
+
+      const totalDots = HOUSE_DOT_COORDS.length;
+      const stepMs = 100;
+
+      function runHouseLoop() {
+        const dotGroups = document.querySelectorAll('.house-dots-group');
+        dotGroups.forEach((group) => {
+          group.querySelectorAll('.house-dot').forEach((dot) => {
+            dot.classList.remove('dot-visible', 'dot-twinkle');
+          });
+        });
+
+        for (let i = 0; i < totalDots; i++) {
+          setTimeout(() => {
+            dotGroups.forEach((group) => {
+              const targetDot = group.querySelector(`[data-dot-idx="${i}"]`);
+              if (targetDot) targetDot.classList.add('dot-visible');
+            });
+          }, i * stepMs);
+        }
+
+        const allAppearedTime = totalDots * stepMs + 140;
+        setTimeout(() => {
+          dotGroups.forEach((group) => {
+            group.querySelectorAll('.house-dot').forEach((dot) => {
+              dot.classList.add('dot-twinkle');
+            });
+          });
+        }, allAppearedTime);
+
+        setTimeout(runHouseLoop, allAppearedTime + 920);
+      }
+
+      runHouseLoop();
+    }
+
+    /* --------------------------------------------------------------------------
+       2. 초기 데이터 바인딩 (WEDDING_CONFIG -> DOM 반영)
+       -------------------------------------------------------------------------- */
+    function initWeddingPage() {
+      const cfg = WEDDING_CONFIG;
+
+      if (cfg.SHOW_ASSET_GUIDE) {
+        document.body.classList.add('show-asset-guide');
+      }
+      updateGuideToggleUI();
+
+      initHeroAnimations();
+
+      document.title = `${cfg.groom.fullName} ♥ ${cfg.bride.fullName} 결혼식에 초대합니다`;
+      document.getElementById('heroGroomEn').textContent = cfg.groom.enFullName;
+      document.getElementById('heroBrideEn').textContent = cfg.bride.enFullName;
+      document.getElementById('footerCoupleEn').textContent = cfg.coupleEnFooter;
+      document.getElementById('guestbookSubText').innerHTML =
+        `신랑 ${escapeHtml(cfg.groom.firstName)}과 신부 ${escapeHtml(cfg.bride.firstName)}에게<br />따뜻한 축하의 마음을 남겨주세요.`;
+      const venueFullTitle = cfg.venue.hall ? `${cfg.venue.name} ${cfg.venue.hall}` : cfg.venue.name;
+
+      document.getElementById('greetingTitle').textContent = cfg.greetingTitle;
+      document.getElementById('greetingBody').textContent = cfg.greetingLines.join('\n');
+
+      const groomParentsText = [cfg.groom.father?.name, cfg.groom.mother?.name].filter(Boolean).join(' · ');
+      document.getElementById('groomLineage').innerHTML = `
+        <span class="font-normal">${groomParentsText}</span>
+        <span class="text-[12.5px] text-mutedInk">의 ${cfg.groom.relation}</span>
+        <span class="font-medium text-[15.5px] ml-0.5">${cfg.groom.fullName}</span>
+      `;
+
+      const brideParentsText = [cfg.bride.father?.name, cfg.bride.mother?.name].filter(Boolean).join(' · ');
+      document.getElementById('brideLineage').innerHTML = `
+        <span class="font-normal">${brideParentsText}</span>
+        <span class="text-[12.5px] text-mutedInk">의 ${cfg.bride.relation}</span>
+        <span class="font-medium text-[15.5px] ml-0.5">${cfg.bride.fullName}</span>
+      `;
+
+      document.getElementById('locVenueTitle').textContent = venueFullTitle;
+      document.getElementById('locAddress').textContent = cfg.venue.address;
+      document.getElementById('locTel').textContent = `Tel. ${cfg.venue.tel}`;
+      document.getElementById('naverMapLink').href = cfg.venue.naverMapUrl;
+      document.getElementById('kakaoMapLink').href = cfg.venue.kakaoMapUrl;
+      const mapZoomBtn = document.getElementById('mapZoomNaverBtn');
+      if (mapZoomBtn) mapZoomBtn.href = cfg.venue.naverMapUrl;
+      renderTransitEditorial();
+
+      renderAllPixelMotifs();
+
+      bindCleanPhotoSlot('coupleIntroImg', cfg.assets.coupleIntro.path);
+      bindCleanPhotoSlot('storyMImg01', cfg.assets.storyM01.path);
+      bindCleanPhotoSlot('storyMImg02', cfg.assets.storyM02.path);
+      bindCleanPhotoSlot('storyMImg03', cfg.assets.storyM03.path);
+      bindCleanPhotoSlot('storyMImg04', cfg.assets.storyM04.path);
+      bindCleanPhotoSlot('storyImg01', cfg.assets.story01.path);
+      bindCleanPhotoSlot('storyImg02', cfg.assets.story02.path);
+      bindCleanPhotoSlot('storyImg03', cfg.assets.story03.path);
+      bindCleanPhotoSlot('naverMapImg', cfg.assets.naverMap.path);
+      bindCleanPhotoSlot('betweenRsvpGuestbookImg', cfg.assets.betweenPhoto.path);
+
+      renderSingleSlideGallery();
+      renderCalendar();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderAccountList('groomAccList', cfg.accounts.groom);
+      renderAccountList('brideAccList', cfg.accounts.bride);
+      initGuestbook();
+
+      initScrollAnimations();
+    }
+
+    /* --------------------------------------------------------------------------
+       2.2. 목차 전환용 정수 그리드 픽셀 하트 & 반짝임 무늬 생성
+       -------------------------------------------------------------------------- */
+    function renderAllPixelMotifs() {
+      const pixelSvg = `
+        <svg viewBox="0 0 112 40" width="104" height="36" shape-rendering="crispEdges" class="text-[#8E8E8E]" fill="currentColor">
+          <g transform="translate(8, 16)">
+            <rect x="4" y="0" width="4" height="2" />
+            <rect x="14" y="0" width="4" height="2" />
+            <rect x="2" y="2" width="2" height="2" />
+            <rect x="8" y="2" width="2" height="2" />
+            <rect x="12" y="2" width="2" height="2" />
+            <rect x="18" y="2" width="2" height="2" />
+            <rect x="0" y="4" width="2" height="2" />
+            <rect x="10" y="4" width="2" height="2" />
+            <rect x="20" y="4" width="2" height="2" />
+            <rect x="0" y="6" width="2" height="4" />
+            <rect x="20" y="6" width="2" height="4" />
+            <rect x="2" y="10" width="2" height="2" />
+            <rect x="18" y="10" width="2" height="2" />
+            <rect x="4" y="12" width="2" height="2" />
+            <rect x="16" y="12" width="2" height="2" />
+            <rect x="6" y="14" width="2" height="2" />
+            <rect x="14" y="14" width="2" height="2" />
+            <rect x="8" y="16" width="2" height="2" />
+            <rect x="12" y="16" width="2" height="2" />
+            <rect x="10" y="18" width="2" height="2" />
+          </g>
+          <g transform="translate(32, 4)">
+            <rect x="4" y="0" width="2" height="4" />
+            <rect x="4" y="6" width="2" height="4" />
+            <rect x="0" y="4" width="4" height="2" />
+            <rect x="6" y="4" width="4" height="2" />
+          </g>
+          <g transform="translate(48, 14)">
+            <rect x="4" y="0" width="2" height="4" />
+            <rect x="4" y="6" width="2" height="4" />
+            <rect x="0" y="4" width="4" height="2" />
+            <rect x="6" y="4" width="4" height="2" />
+          </g>
+          <g transform="translate(64, 8)">
+            <rect x="2" y="0" width="2" height="2" />
+            <rect x="2" y="4" width="2" height="2" />
+            <rect x="0" y="2" width="2" height="2" />
+            <rect x="4" y="2" width="2" height="2" />
+          </g>
+          <g transform="translate(76, 6)">
+            <rect x="2" y="0" width="4" height="2" />
+            <rect x="12" y="0" width="4" height="2" />
+            <rect x="0" y="2" width="2" height="2" />
+            <rect x="6" y="2" width="2" height="2" />
+            <rect x="10" y="2" width="2" height="2" />
+            <rect x="16" y="2" width="2" height="2" />
+            <rect x="0" y="4" width="2" height="2" />
+            <rect x="8" y="4" width="2" height="2" />
+            <rect x="16" y="4" width="2" height="2" />
+            <rect x="0" y="6" width="2" height="2" />
+            <rect x="16" y="6" width="2" height="2" />
+            <rect x="2" y="8" width="2" height="2" />
+            <rect x="14" y="8" width="2" height="2" />
+            <rect x="4" y="10" width="2" height="2" />
+            <rect x="12" y="10" width="2" height="2" />
+            <rect x="6" y="12" width="2" height="2" />
+            <rect x="10" y="12" width="2" height="2" />
+            <rect x="8" y="14" width="2" height="2" />
+          </g>
+          <g transform="translate(94, 18)">
+            <rect x="4" y="0" width="2" height="4" />
+            <rect x="4" y="6" width="2" height="4" />
+            <rect x="0" y="4" width="4" height="2" />
+            <rect x="6" y="4" width="4" height="2" />
+          </g>
+        </svg>
+      `;
+      document.querySelectorAll('.pixel-motif').forEach((el) => {
+        el.innerHTML = pixelSvg;
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       2.5. 빈 사진 슬롯 바인딩 & 하객스냅 비공개 Google Drive 업로드
+       -------------------------------------------------------------------------- */
+    let activeTargetSlotId = null;
+    const slotObjectUrls = {};
+
+    function bindCleanPhotoSlot(imgId, assetPath) {
+      const imgEl = document.getElementById(imgId);
+      if (!imgEl) return;
+      imgEl.src = assetPath;
+    }
+
+    function triggerSlotPhotoUpload(imgId) {
+      activeTargetSlotId = imgId;
+      const input = document.getElementById('slotPhotoInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleSlotPhotoSelected(file) {
+      if (!file || !activeTargetSlotId) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('이미지 파일을 선택해 주세요.');
+        return;
+      }
+      if (slotObjectUrls[activeTargetSlotId]) {
+        URL.revokeObjectURL(slotObjectUrls[activeTargetSlotId]);
+      }
+      const url = URL.createObjectURL(file);
+      slotObjectUrls[activeTargetSlotId] = url;
+
+      const imgEl = document.getElementById(activeTargetSlotId);
+      if (imgEl) {
+        imgEl.dataset.hasPhoto = 'true';
+        imgEl.src = url;
+        imgEl.style.display = 'block';
+        imgEl.style.opacity = '1';
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.style.display = 'none';
+        }
+      }
+
+      if (activeTargetSlotId === 'storyImg01' || activeTargetSlotId === 'storyImg02' || activeTargetSlotId === 'storyImg03') {
+        imgEl.style.position = 'static';
+        imgEl.style.pointerEvents = 'auto';
+        const boxNum = activeTargetSlotId.slice(-2);
+        const boxEl = document.getElementById('storySlotBox' + boxNum);
+        if (boxEl) boxEl.classList.remove('border', 'border-y', 'border-dashed', 'border-hairline');
+      }
+
+      if (activeTargetSlotId === 'naverMapImg') {
+        const badge = document.getElementById('naverMapZoomBadge');
+        if (badge) badge.classList.remove('hidden');
+      }
+
+      if (activeTargetSlotId.startsWith('galImg_')) {
+        const gIdx = activeTargetSlotId.replace('galImg_', '');
+        const thumbMini = document.getElementById(`galThumbMini_${gIdx}`);
+        if (thumbMini) {
+          thumbMini.src = url;
+          thumbMini.style.display = 'block';
+          thumbMini.style.opacity = '1';
+          if (thumbMini.nextElementSibling) {
+            thumbMini.nextElementSibling.style.display = 'none';
+          }
+        }
+      }
+
+      const modal = document.getElementById('lightboxModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        updateLightboxView();
+      }
+
+      showToast('선택한 사진이 프레임에 적용되었습니다.');
+    }
+
+    function handleNaverMapClick() {
+      const imgEl = document.getElementById('naverMapImg');
+      if (imgEl && imgEl.dataset.hasPhoto === 'true' && imgEl.src) {
+        openMapZoomModal(imgEl.src);
+      } else {
+        triggerSlotPhotoUpload('naverMapImg');
+      }
+    }
+
+    function openMapZoomModal(src) {
+      const modal = document.getElementById('mapZoomModal');
+      const zoomImg = document.getElementById('mapZoomImg');
+      if (!modal || !zoomImg) return;
+      zoomImg.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMapZoomModal() {
+      const modal = document.getElementById('mapZoomModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* '하객스냅 - 사진 공유하기': 페이지에 노출하지 않고 Google Drive(Apps Script)로만 전송 */
+    let isUploadingGuestSnaps = false;
+
+    function triggerGuestSnapUpload() {
+      if (isUploadingGuestSnaps) {
+        showToast('현재 사진을 전송하고 있습니다. 잠시만 기다려 주세요.');
+        return;
+      }
+      const input = document.getElementById('guestSnapInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function fileToPureBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const commaIdx = result.indexOf(',');
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleGuestSnapsSelected(files) {
+      if (!files || files.length === 0) return;
+
+      const validImages = Array.from(files).filter((f) => f.type && f.type.startsWith('image/'));
+      if (validImages.length === 0) {
+        showToast('이미지 파일을 선택해 주세요.');
+        return;
+      }
+
+      const uploadUrl = WEDDING_CONFIG.guestSnapUploadUrl;
+      if (!uploadUrl) {
+        showToast('사진 업로드 서버 주소가 설정되지 않았습니다.');
+        return;
+      }
+
+      const btn = document.getElementById('guestSnapUploadBtn');
+      const btnText = document.getElementById('guestSnapUploadBtnText');
+      const statusNote = document.getElementById('guestSnapStatusNote');
+
+      isUploadingGuestSnaps = true;
+      if (btn) btn.disabled = true;
+
+      let successCount = 0;
+
+      try {
+        for (let i = 0; i < validImages.length; i++) {
+          const file = validImages[i];
+          const progressLabel = `전송 중 (${i + 1}/${validImages.length})...`;
+          if (btnText) btnText.textContent = progressLabel;
+          if (statusNote) {
+            statusNote.textContent = `소중한 사진을 신랑·신부에게 전송하고 있습니다 (${i + 1}/${validImages.length})`;
+          }
+
+          const pureBase64 = await fileToPureBase64(file);
+
+          const response = await fetch(uploadUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+              base64: pureBase64,
+              mimeType: file.type || 'image/jpeg',
+              fileName: file.name || `guest_snap_${Date.now()}.jpg`
+            })
+          });
+
+          const resText = await response.text();
+          try {
+            const parsed = JSON.parse(resText);
+            if (parsed && (parsed.status === 'error' || parsed.result === 'error' || parsed.success === false)) {
+              throw new Error(parsed.message || parsed.error || 'Apps Script 저장 오류');
+            }
+          } catch (parseErr) {
+            if (parseErr instanceof SyntaxError) {
+              if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+              }
+            } else {
+              throw parseErr;
+            }
+          }
+
+          successCount += 1;
+        }
+
+        if (statusNote) {
+          statusNote.textContent = `총 ${successCount}장의 사진이 신랑·신부에게 비공개로 전달되었습니다. 감사합니다!`;
+        }
+        showToast(`소중한 사진 ${successCount}장이 신랑·신부에게 전달되었습니다.`);
+      } catch (err) {
+        console.error('하객스냅 업로드 오류:', err);
+        if (statusNote) {
+          statusNote.textContent = '전송 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+        }
+        showToast('사진 전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
+      } finally {
+        isUploadingGuestSnaps = false;
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.textContent = '사진 공유하기';
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       3. 스크롤 리빌 & 상단 진행률 바
+       -------------------------------------------------------------------------- */
+    function initScrollAnimations() {
+      const revealEls = document.querySelectorAll('.reveal-up, .reveal-scale');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const progressBar = document.getElementById('scrollProgressBar');
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+            if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    /* --------------------------------------------------------------------------
+       4. 가이드 토글
+       -------------------------------------------------------------------------- */
+    function toggleAssetGuide() {
+      document.body.classList.toggle('show-asset-guide');
+      updateGuideToggleUI();
+      const isOn = document.body.classList.contains('show-asset-guide');
+      showToast(isOn ? '사진 파일명 가이드가 표시됩니다.' : '가이드가 숨겨졌습니다.');
+    }
+
+    function updateGuideToggleUI() {
+      const isOn = document.body.classList.contains('show-asset-guide');
+      const btn = document.getElementById('guideToggleBtn');
+      if (btn) {
+        btn.textContent = isOn ? '가이드 ON' : '가이드 OFF';
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       5. 2027년 3월 캘린더 & 실시간 D-Day 카운트다운
+       -------------------------------------------------------------------------- */
+    function renderCalendar() {
+      const target = new Date(WEDDING_CONFIG.weddingDateISO);
+      const year = target.getFullYear();
+      const month = target.getMonth();
+      const weddingDay = target.getDate();
+
+      document.getElementById('calendarHeader').textContent =
+        `${year}. ${String(month + 1).padStart(2, '0')}. ${String(weddingDay).padStart(2, '0')}`;
+      document.getElementById('calendarSub').textContent =
+        WEDDING_CONFIG.dateDisplayKo.replace(`${year}년 ${month + 1}월 ${weddingDay}일 `, '');
+
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayOfWeek = (firstDayOfWeek + d - 1) % 7;
+        const isWeddingDay = d === weddingDay;
+        let textColor = 'text-bodyInk';
+        if (dayOfWeek === 0) textColor = 'text-[#C86D6D]';
+        if (dayOfWeek === 6) textColor = 'text-[#6B87B8]';
+
+        if (isWeddingDay) {
+          grid.innerHTML += `
+            <div class="flex items-center justify-center">
+              <span class="relative w-8 h-8 flex items-center justify-center" aria-label="결혼식 날짜 ${d}일">
+                <svg viewBox="0 0 32 30" class="w-8 h-8 drop-shadow-[0_1px_2px_rgba(240,130,157,0.3)]" aria-hidden="true">
+                  <path d="M16 28.2C16 28.2 2.5 19.6 2.5 10.6C2.5 5.9 6.2 2.4 10.6 2.4C13.3 2.4 15.2 3.8 16 5.6C16.8 3.8 18.7 2.4 21.4 2.4C25.8 2.4 29.5 5.9 29.5 10.6C29.5 19.6 16 28.2 16 28.2Z" fill="#F0829D" />
+                </svg>
+                <span class="absolute inset-0 flex items-center justify-center pb-[2px] text-white font-semibold text-[11.5px] leading-none">
+                  ${d}
+                </span>
+              </span>
+            </div>
+          `;
+        } else {
+          grid.innerHTML += `
+            <div class="h-8 flex items-center justify-center ${textColor}">
+              ${d}
+            </div>
+          `;
+        }
+      }
+    }
+
+    function updateCountdown() {
+      const targetTime = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const gName = WEDDING_CONFIG.groom.firstName;
+      const bName = WEDDING_CONFIG.bride.firstName;
+      const summaryEl = document.getElementById('dDaySummaryText');
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        summaryEl.innerHTML = `${gName} ♥ ${bName}의 결혼식을 축하해 주셔서 감사합니다.`;
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+
+      summaryEl.innerHTML = `${gName} ♥ ${bName}의 결혼식이 <span class="text-ink font-medium">${days}일</span> 남았습니다.`;
+    }
+
+    /* --------------------------------------------------------------------------
+       6. 단일 사진 슬라이드 갤러리 (메인 스와이프/클릭 + 하단 썸네일 미리보기 버튼)
+       -------------------------------------------------------------------------- */
+    let currentPhotoIdx = 0;
+
+    function renderSingleSlideGallery() {
+      const track = document.getElementById('singleGalleryTrack');
+      const thumbsContainer = document.getElementById('mainGalleryThumbs');
+      const items = WEDDING_CONFIG.assets.gallery;
+      track.innerHTML = '';
+      thumbsContainer.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const cleanFileName = item.path.replace('assets/', '');
+        const slide = document.createElement('div');
+        slide.className = 'relative w-full h-full shrink-0 flex flex-col items-center justify-center cursor-pointer bg-paperGray';
+        slide.onclick = () => openLightbox(idx);
+
+        slide.innerHTML = `
+          <img id="galImg_${idx}" data-gallery-idx="${idx}" src="${item.path}" alt="웨딩 갤러리 ${idx + 1}"
+            onload="this.dataset.hasPhoto='true'; this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+            style="opacity: 0;"
+            class="absolute inset-0 w-full h-full object-cover" />
+          <div class="flex flex-col items-center justify-center text-subtleInk px-4 select-none text-center">
+            <svg class="w-6 h-6 mb-2 stroke-[1.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <span class="font-en text-[11px] tracking-[0.22em] uppercase">GALLERY ${String(idx + 1).padStart(2, '0')}</span>
+            <span class="slot-guide-hint font-mono text-[10px] text-mutedInk mt-1">assets/${cleanFileName}</span>
+            <button type="button" onclick="event.stopPropagation(); triggerSlotPhotoUpload('galImg_${idx}');"
+              class="mt-3 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>사진 넣기 (테스트)</span>
+            </button>
+          </div>
+        `;
+        track.appendChild(slide);
+
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.setAttribute('aria-label', `${idx + 1}번 사진 미리보기`);
+        thumbBtn.onclick = () => goToMainGallerySlide(idx);
+        thumbBtn.className = idx === 0
+          ? 'relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-paperGray border-[1.5px] border-ink opacity-100 transition-all duration-200'
+          : 'relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-paperGray border border-hairline opacity-55 hover:opacity-85 transition-all duration-200';
+
+        thumbBtn.innerHTML = `
+          <img id="galThumbMini_${idx}" src="${item.path}" alt="썸네일 ${idx + 1}"
+            onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+            style="opacity: 0;"
+            class="absolute inset-0 w-full h-full object-cover" />
+          <span class="font-en text-[10px] text-mutedInk select-none">${String(idx + 1).padStart(2, '0')}</span>
+        `;
+        thumbsContainer.appendChild(thumbBtn);
+      });
+
+      updateMainGalleryUI();
+    }
+
+    function updateMainGalleryUI() {
+      const track = document.getElementById('singleGalleryTrack');
+      const thumbsContainer = document.getElementById('mainGalleryThumbs');
+      const thumbs = thumbsContainer ? thumbsContainer.children : [];
+
+      if (track) {
+        track.style.transform = `translateX(-${currentPhotoIdx * 100}%)`;
+      }
+      Array.from(thumbs).forEach((btn, idx) => {
+        btn.className = idx === currentPhotoIdx
+          ? 'relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-paperGray border-[1.5px] border-ink opacity-100 transition-all duration-200'
+          : 'relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-paperGray border border-hairline opacity-55 hover:opacity-85 transition-all duration-200';
+      });
+
+      const activeThumb = thumbs[currentPhotoIdx];
+      if (activeThumb && thumbsContainer) {
+        const scrollLeft = activeThumb.offsetLeft - (thumbsContainer.clientWidth / 2) + (activeThumb.clientWidth / 2);
+        thumbsContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+      }
+    }
+
+    function goToMainGallerySlide(index) {
+      const len = WEDDING_CONFIG.assets.gallery.length;
+      currentPhotoIdx = (index + len) % len;
+      updateMainGalleryUI();
+    }
+
+    function prevMainGallerySlide() {
+      goToMainGallerySlide(currentPhotoIdx - 1);
+    }
+
+    function nextMainGallerySlide() {
+      goToMainGallerySlide(currentPhotoIdx + 1);
+    }
+
+    let lastMainGallerySwipeAt = 0;
+
+    function handleMainGalleryTransparentNav(direction) {
+      if (Date.now() - lastMainGallerySwipeAt < 350) return;
+      if (direction === 'prev') prevMainGallerySlide();
+      else nextMainGallerySlide();
+    }
+
+    (function setupMainGallerySwipe() {
+      let startX = 0;
+      let startY = 0;
+      const stage = document.getElementById('singleGalleryStage');
+      if (!stage) return;
+
+      stage.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+        startY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        const diffX = e.changedTouches[0].screenX - startX;
+        const diffY = e.changedTouches[0].screenY - startY;
+        if (Math.abs(diffX) > 38 && Math.abs(diffX) > Math.abs(diffY)) {
+          lastMainGallerySwipeAt = Date.now();
+          if (diffX > 0) prevMainGallerySlide();
+          else nextMainGallerySlide();
+        }
+      }, { passive: true });
+    })();
+
+    function openLightbox(index) {
+      currentPhotoIdx = index;
+      updateMainGalleryUI();
+      updateLightboxView();
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxView() {
+      const items = WEDDING_CONFIG.assets.gallery;
+      const thumbImg = document.getElementById(`galImg_${currentPhotoIdx}`);
+      const lightboxImg = document.getElementById('lightboxImg');
+      const emptyState = document.getElementById('lightboxEmptyState');
+      const emptyLabel = document.getElementById('lightboxEmptyLabel');
+
+      const hasPhoto = thumbImg && thumbImg.dataset.hasPhoto === 'true' && thumbImg.src;
+      if (hasPhoto) {
+        lightboxImg.src = thumbImg.src;
+        lightboxImg.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      } else {
+        lightboxImg.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        if (emptyLabel) {
+          emptyLabel.textContent = `GALLERY ${String(currentPhotoIdx + 1).padStart(2, '0')}`;
+        }
+      }
+
+      document.getElementById('lightboxCounter').textContent = `${currentPhotoIdx + 1} / ${items.length}`;
+      updateMainGalleryUI();
+    }
+
+    function prevPhoto() {
+      const len = WEDDING_CONFIG.assets.gallery.length;
+      currentPhotoIdx = (currentPhotoIdx - 1 + len) % len;
+      updateLightboxView();
+    }
+
+    function nextPhoto() {
+      const len = WEDDING_CONFIG.assets.gallery.length;
+      currentPhotoIdx = (currentPhotoIdx + 1) % len;
+      updateLightboxView();
+    }
+
+    let lastLightboxSwipeAt = 0;
+
+    function handleLightboxTransparentNav(direction) {
+      if (Date.now() - lastLightboxSwipeAt < 350) return;
+      if (direction === 'prev') prevPhoto();
+      else nextPhoto();
+    }
+
+    (function setupLightboxControls() {
+      let touchStartX = 0;
+      const area = document.getElementById('lightboxTouchArea');
+      area.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      area.addEventListener('touchend', (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diffX) > 40) {
+          lastLightboxSwipeAt = Date.now();
+          if (diffX > 0) prevPhoto();
+          else nextPhoto();
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeMapZoomModal();
+          closeGuestbookWriteModal();
+          closeGuestbookDeleteModal();
+          closeContactModal();
+        }
+        const modal = document.getElementById('lightboxModal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft') prevPhoto();
+        if (e.key === 'ArrowRight') nextPhoto();
+      });
+    })();
+
+    /* --------------------------------------------------------------------------
+       7. 실시간 공유 방명록 (MESSAGE - Firebase Firestore 연동 + 익명 인증 지원)
+       -------------------------------------------------------------------------- */
+    const LOCAL_GB_STORAGE_KEY = 'wedding_guestbook_preview_v1';
+    const GB_PAGE_SIZE = 5;
+
+    let guestbookDb = null;
+    let isFirebaseLive = false;
+    let guestbookMessages = [];
+    let guestbookVisibleCount = GB_PAGE_SIZE;
+    let pendingDeleteId = null;
+
+    function isValidFirebaseConfig(cfg) {
+      return Boolean(
+        cfg &&
+        typeof cfg.apiKey === 'string' &&
+        cfg.apiKey.trim() !== '' &&
+        !cfg.apiKey.includes('YOUR_') &&
+        typeof cfg.projectId === 'string' &&
+        cfg.projectId.trim() !== ''
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function hashPassword(raw) {
+      const text = String(raw || '').trim();
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(text);
+          const buf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function formatGuestbookDate(ts) {
+      let dateObj = null;
+      if (ts && typeof ts.toDate === 'function') {
+        dateObj = ts.toDate();
+      } else if (typeof ts === 'number') {
+        dateObj = new Date(ts);
+      } else if (ts instanceof Date) {
+        dateObj = ts;
+      } else {
+        dateObj = new Date();
+      }
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}.${m}.${d}`;
+    }
+
+    function subscribeGuestbookCollection() {
+      const colName = WEDDING_CONFIG.guestbookCollection || 'guestbook';
+      guestbookDb
+        .collection(colName)
+        .orderBy('createdAt', 'desc')
+        .onSnapshot(
+          (snapshot) => {
+            guestbookMessages = snapshot.docs.map((doc) => {
+              const d = doc.data();
+              return {
+                id: doc.id,
+                name: d.name || '하객',
+                message: d.message || '',
+                passwordHash: d.passwordHash || '',
+                createdAt: d.createdAt || d.clientCreatedAt || Date.now()
+              };
+            });
+            renderGuestbookList();
+          },
+          (err) => {
+            console.error('Firestore 구독 오류:', err);
+            showToast('방명록을 불러오지 못했습니다. Firestore 보안 규칙을 확인해 주세요.');
+          }
+        );
+    }
+
+    function initGuestbook() {
+      const fbCfg = WEDDING_CONFIG.firebaseConfig;
+      const hintEl = document.getElementById('guestbookModeHint');
+
+      if (isValidFirebaseConfig(fbCfg) && typeof firebase !== 'undefined') {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(fbCfg);
+          }
+          guestbookDb = firebase.firestore();
+          isFirebaseLive = true;
+
+          if (hintEl) {
+            hintEl.textContent = 'Firebase Firestore 실시간 공유 방명록 연결됨';
+          }
+
+          // 익명 인증이 켜져 있는 경우 인증 완료 후 구독, 꺼져 있더라도 즉시 구독 진행
+          if (typeof firebase.auth === 'function') {
+            firebase.auth().signInAnonymously()
+              .then(() => {
+                subscribeGuestbookCollection();
+              })
+              .catch(() => {
+                subscribeGuestbookCollection();
+              });
+          } else {
+            subscribeGuestbookCollection();
+          }
+          return;
+        } catch (err) {
+          console.error('Firebase 초기화 실패:', err);
+        }
+      }
+
+      isFirebaseLive = false;
+      if (hintEl) {
+        hintEl.textContent = 'Firebase 설정 전 미리보기 모드 (WEDDING_CONFIG.firebaseConfig 입력 시 실시간 공유)';
+      }
+      loadLocalGuestbook();
+      renderGuestbookList();
+    }
+
+    function loadLocalGuestbook() {
+      try {
+        const saved = localStorage.getItem(LOCAL_GB_STORAGE_KEY);
+        if (saved) {
+          guestbookMessages = JSON.parse(saved);
+          return;
+        }
+      } catch (e) {}
+      guestbookMessages = [
+        {
+          id: 'sample_1',
+          name: `${WEDDING_CONFIG.groom.fullName} ♥ ${WEDDING_CONFIG.bride.fullName}`,
+          message: '소중한 시간 내어 축복해 주시는 모든 분들께 진심으로 감사드립니다. 따뜻한 축하 메시지 남겨주시면 오래오래 간직하겠습니다.',
+          passwordHash: '',
+          createdAt: Date.now()
+        }
+      ];
+    }
+
+    function saveLocalGuestbook() {
+      try {
+        localStorage.setItem(LOCAL_GB_STORAGE_KEY, JSON.stringify(guestbookMessages));
+      } catch (e) {}
+    }
+
+    function renderGuestbookList() {
+      const listEl = document.getElementById('guestbookList');
+      const moreWrap = document.getElementById('guestbookMoreWrap');
+      const moreText = document.getElementById('guestbookMoreText');
+
+      if (!listEl) return;
+
+      const total = guestbookMessages.length;
+
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="py-10 px-4 rounded-xl border border-hairline bg-paperWhite text-center text-[12.5px] text-mutedInk">
+            첫 번째 축하 메시지를 남겨주세요.
+          </div>
+        `;
+        if (moreWrap) moreWrap.classList.add('hidden');
+        return;
+      }
+
+      const visibleItems = guestbookMessages.slice(0, guestbookVisibleCount);
+      listEl.innerHTML = visibleItems.map((item) => `
+        <article class="rounded-xl border border-hairline bg-paperWhite px-4 py-3.5 transition">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-hairline">
+            <span class="font-dodum text-[13.5px] font-medium text-ink truncate">${escapeHtml(item.name)}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-en text-[11px] tracking-[0.04em] text-subtleInk">${formatGuestbookDate(item.createdAt)}</span>
+              ${item.passwordHash ? `
+                <button type="button" onclick="openGuestbookDeleteModal('${escapeHtml(item.id)}')"
+                  aria-label="메시지 삭제"
+                  class="p-0.5 text-subtleInk hover:text-ink transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <p class="font-sansKr text-[13px] leading-[1.75] text-bodyInk whitespace-pre-line break-words">${escapeHtml(item.message)}</p>
+        </article>
+      `).join('');
+
+      const remaining = total - visibleItems.length;
+      if (moreWrap && moreText) {
+        if (remaining > 0) {
+          moreWrap.classList.remove('hidden');
+          moreText.textContent = '축하 메시지 더보기';
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function loadMoreGuestbook() {
+      guestbookVisibleCount += GB_PAGE_SIZE;
+      renderGuestbookList();
+    }
+
+    function openGuestbookWriteModal() {
+      const modal = document.getElementById('guestbookWriteModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const nameInput = document.getElementById('gbNameInput');
+        if (nameInput) nameInput.focus();
+      }, 80);
+    }
+
+    function closeGuestbookWriteModal() {
+      const modal = document.getElementById('guestbookWriteModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateGuestbookCharCount() {
+      const msgEl = document.getElementById('gbMsgInput');
+      const countEl = document.getElementById('gbCharCount');
+      if (msgEl && countEl) {
+        countEl.textContent = `${msgEl.value.length} / 300`;
+      }
+    }
+
+    async function submitGuestbookMessage(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('gbNameInput');
+      const passEl = document.getElementById('gbPassInput');
+      const msgEl = document.getElementById('gbMsgInput');
+      const submitBtn = document.getElementById('gbSubmitBtn');
+
+      const name = nameEl.value.trim();
+      const password = passEl.value.trim();
+      const message = msgEl.value.trim();
+
+      if (!name || !password || !message) {
+        showToast('이름, 비밀번호, 축하 메시지를 모두 입력해 주세요.');
+        return;
+      }
+      if (password.length < 4) {
+        showToast('비밀번호는 4자리 이상 입력해 주세요.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const btnTextSpan = submitBtn.querySelector('span');
+      if (btnTextSpan) btnTextSpan.textContent = '등록 중...';
+
+      try {
+        const passwordHash = await hashPassword(password);
+
+        if (isFirebaseLive && guestbookDb) {
+          if (typeof firebase.auth === 'function' && !firebase.auth().currentUser) {
+            await firebase.auth().signInAnonymously().catch(() => {});
+          }
+          const colName = WEDDING_CONFIG.guestbookCollection || 'guestbook';
+          await guestbookDb.collection(colName).add({
+            name,
+            message,
+            passwordHash,
+            clientCreatedAt: Date.now(),
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } else {
+          guestbookMessages.unshift({
+            id: 'local_' + Date.now(),
+            name,
+            message,
+            passwordHash,
+            createdAt: Date.now()
+          });
+          saveLocalGuestbook();
+          renderGuestbookList();
+        }
+
+        document.getElementById('guestbookForm').reset();
+        updateGuestbookCharCount();
+        closeGuestbookWriteModal();
+        showToast('따뜻한 축하 메시지가 등록되었습니다.');
+      } catch (err) {
+        console.error('방명록 등록 실패:', err);
+        showToast('메시지 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        submitBtn.disabled = false;
+        if (btnTextSpan) btnTextSpan.textContent = '축하 메시지 등록하기';
+      }
+    }
+
+    function openGuestbookDeleteModal(docId) {
+      pendingDeleteId = docId;
+      const input = document.getElementById('gbDeletePassInput');
+      if (input) input.value = '';
+      const modal = document.getElementById('guestbookDeleteModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => input && input.focus(), 80);
+    }
+
+    function closeGuestbookDeleteModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('guestbookDeleteModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    async function confirmDeleteGuestbookMessage(e) {
+      e.preventDefault();
+      if (!pendingDeleteId) return;
+
+      const input = document.getElementById('gbDeletePassInput');
+      const btn = document.getElementById('gbDeleteConfirmBtn');
+      const target = guestbookMessages.find((m) => m.id === pendingDeleteId);
+
+      if (!target) {
+        closeGuestbookDeleteModal();
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const enteredHash = await hashPassword(input.value);
+        if (enteredHash !== target.passwordHash) {
+          showToast('비밀번호가 일치하지 않습니다.');
+          return;
+        }
+
+        if (isFirebaseLive && guestbookDb) {
+          const colName = WEDDING_CONFIG.guestbookCollection || 'guestbook';
+          await guestbookDb.collection(colName).doc(pendingDeleteId).delete();
+        } else {
+          guestbookMessages = guestbookMessages.filter((m) => m.id !== pendingDeleteId);
+          saveLocalGuestbook();
+          renderGuestbookList();
+        }
+
+        closeGuestbookDeleteModal();
+        showToast('메시지가 삭제되었습니다.');
+      } catch (err) {
+        console.error('방명록 삭제 실패:', err);
+        showToast('메시지 삭제에 실패했습니다.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       8. 교통 안내 & 계좌번호 & 연락처 모달
+       -------------------------------------------------------------------------- */
+    function renderTransitEditorial() {
+      const container = document.getElementById('transitEditorialList');
+      if (!container) return;
+      const t = WEDDING_CONFIG.venue.transport;
+      const items = [
+        { label: '지하철', blocks: Array.isArray(t.subway) ? t.subway : [t.subway] },
+        { label: '버스', blocks: Array.isArray(t.bus) ? t.bus : [t.bus] },
+        { label: '주차', blocks: Array.isArray(t.parking) ? t.parking : [t.parking] }
+      ];
+      container.innerHTML = items.map((item) => `
+        <div class="py-5 px-2 text-center">
+          <p class="font-dodum text-[15px] sm:text-[13.5px] font-medium font-bold tracking-[-0.01em] text-ink mb-3">${item.label}</p>
+          <div class="font-dodum space-y-2.5 text-[14px] sm:text-[12px] leading-[2.2] tracking-[-0.01em] text-bodyInk break-keep">
+            ${item.blocks.map((block) => {
+              const isNotice = block.startsWith('※');
+              return `<p class="whitespace-pre-line ${isNotice ? 'text-ink font-medium text-[13px] sm:text-[11.5px] leading-[1.9] tracking-[-0.01em] bg-paperWhite/70 inline-block px-3 py-1.5 rounded-lg border border-hairline/80' : ''}">${block}</p>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAccountList(containerId, list) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.map((acc) => `
+        <div class="py-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] text-mutedInk mb-0.5">${acc.role} · <span class="font-medium text-ink">${acc.holder}</span></div>
+            <div class="text-[12.5px] text-bodyInk">${acc.bank} <span class="font-mono">${acc.number}</span></div>
+          </div>
+          <button type="button" onclick="copyText('${acc.bank} ${acc.number} (${acc.holder})', '계좌번호가 복사되었습니다.')"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById(id + 'Icon');
+      content.classList.toggle('open');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function renderContactModal() {
+      const { groom, bride } = WEDDING_CONFIG;
+      const groomMembers = [
+        { role: "신랑", name: groom.fullName, phone: groom.phone },
+        groom.father ? { role: "아버지", name: groom.father.name, phone: groom.father.phone } : null,
+        groom.mother ? { role: "어머니", name: groom.mother.name, phone: groom.mother.phone } : null,
+      ].filter(Boolean);
+
+      const brideMembers = [
+        { role: "신부", name: bride.fullName, phone: bride.phone },
+        bride.father ? { role: "아버지", name: bride.father.name, phone: bride.father.phone } : null,
+        bride.mother ? { role: "어머니", name: bride.mother.name, phone: bride.mother.phone } : null,
+      ].filter(Boolean);
+
+      const groups = [
+        { title: "신랑측", members: groomMembers },
+        { title: "신부측", members: brideMembers }
+      ];
+
+      document.getElementById('contactModalBody').innerHTML = groups.map((g) => `
+        <div>
+          <p class="font-dodum text-[12px] text-mutedInk mb-2">${g.title}</p>
+          <div class="divide-y divide-hairline border border-hairline rounded-lg px-3.5">
+            ${g.members.map((m) => `
+              <div class="flex items-center justify-between py-2.5">
+                <div>
+                  <span class="text-subtleInk mr-1.5">${m.role}</span>
+                  <span class="font-medium text-ink">${m.name}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <a href="tel:${m.phone}" class="p-2 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-mutedInk hover:text-ink transition" aria-label="${m.name} 전화걸기">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  </a>
+                  <a href="sms:${m.phone}" class="p-2 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-mutedInk hover:text-ink transition" aria-label="${m.name} 문자보내기">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openContactModal() {
+      renderContactModal();
+      const m = document.getElementById('contactModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeContactModal() {
+      const m = document.getElementById('contactModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      const body = document.getElementById('contactModalBody');
+      if (body) body.innerHTML = '';
+    }
+
+    /* --------------------------------------------------------------------------
+       9. BGM 오디오 제어
+       -------------------------------------------------------------------------- */
+    let userManuallyMuted = false;
+    let bgmUnlockAttached = false;
+    let bgmRetryTimer = null;
+    const BGM_UNLOCK_EVENTS = [
+      'pointerdown', 'pointerup', 'touchstart', 'touchend', 'touchmove',
+      'mousedown', 'click', 'keydown', 'scroll'
+    ];
+
+    function syncBgmUI(playing) {
+      const btn = document.getElementById('bgmToggleBtn');
+      const statusText = document.getElementById('bgmStatusText');
+      if (!btn) return;
+      if (playing) {
+        btn.classList.remove('bgm-paused');
+        if (statusText) statusText.textContent = 'BGM ON';
+      } else {
+        btn.classList.add('bgm-paused');
+        if (statusText) statusText.textContent = 'BGM OFF';
+      }
+    }
+
+    function unlockWebAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window._sharedAudioCtx) {
+          window._sharedAudioCtx = new AudioCtx();
+        }
+        if (window._sharedAudioCtx.state === 'suspended') {
+          window._sharedAudioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function detachBgmUnlockListeners() {
+      if (!bgmUnlockAttached) return;
+      bgmUnlockAttached = false;
+      BGM_UNLOCK_EVENTS.forEach((evt) => {
+        document.removeEventListener(evt, handleFirstInteractionBgm, true);
+        window.removeEventListener(evt, handleFirstInteractionBgm, true);
+      });
+    }
+
+    function handleFirstInteractionBgm(e) {
+      const realAudio = document.getElementById('realBgmAudio');
+      const btn = document.getElementById('bgmToggleBtn');
+      if (!realAudio || userManuallyMuted) {
+        detachBgmUnlockListeners();
+        return;
+      }
+      if (btn && e && e.target && btn.contains(e.target)) {
+        return;
+      }
+
+      unlockWebAudioContext();
+      realAudio.muted = false;
+      realAudio.volume = 0.7;
+
+      if (!realAudio.paused) {
+        syncBgmUI(true);
+        detachBgmUnlockListeners();
+        return;
+      }
+
+      const playPromise = realAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            realAudio.muted = false;
+            syncBgmUI(true);
+            detachBgmUnlockListeners();
+          })
+          .catch(() => {});
+      }
+    }
+
+    function attachBgmUnlockListeners() {
+      if (bgmUnlockAttached) return;
+      bgmUnlockAttached = true;
+      BGM_UNLOCK_EVENTS.forEach((evt) => {
+        document.addEventListener(evt, handleFirstInteractionBgm, { capture: true, passive: true });
+        window.addEventListener(evt, handleFirstInteractionBgm, { capture: true, passive: true });
+      });
+    }
+
+    function tryStartBgmAutoplay() {
+      const realAudio = document.getElementById('realBgmAudio');
+      if (!realAudio || userManuallyMuted) return;
+
+      unlockWebAudioContext();
+      realAudio.muted = false;
+      realAudio.volume = 0.7;
+
+      const playPromise = realAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            realAudio.muted = false;
+            syncBgmUI(true);
+            detachBgmUnlockListeners();
+            if (bgmRetryTimer) {
+              clearInterval(bgmRetryTimer);
+              bgmRetryTimer = null;
+            }
+          })
+          .catch(() => {
+            realAudio.muted = true;
+            realAudio.play()
+              .then(() => {
+                realAudio.muted = false;
+                setTimeout(() => {
+                  if (!realAudio.paused && !realAudio.muted) {
+                    syncBgmUI(true);
+                    detachBgmUnlockListeners();
+                  } else {
+                    realAudio.muted = false;
+                    syncBgmUI(false);
+                    attachBgmUnlockListeners();
+                  }
+                }, 80);
+              })
+              .catch(() => {
+                realAudio.muted = false;
+                syncBgmUI(false);
+                attachBgmUnlockListeners();
+              });
+          });
+      }
+    }
+
+    function initDefaultBgm() {
+      const realAudio = document.getElementById('realBgmAudio');
+      if (!realAudio) return;
+
+      if (typeof WEDDING_CONFIG !== 'undefined' && WEDDING_CONFIG.assets && WEDDING_CONFIG.assets.bgm) {
+        realAudio.src = WEDDING_CONFIG.assets.bgm;
+      }
+      realAudio.preload = 'auto';
+      realAudio.load();
+
+      realAudio.addEventListener('play', () => {
+        if (!realAudio.muted) {
+          syncBgmUI(true);
+          detachBgmUnlockListeners();
+        }
+      });
+
+      realAudio.addEventListener('pause', () => {
+        syncBgmUI(false);
+      });
+
+      realAudio.addEventListener('volumechange', () => {
+        if (!realAudio.paused && !realAudio.muted) {
+          syncBgmUI(true);
+          detachBgmUnlockListeners();
+        }
+      });
+
+      tryStartBgmAutoplay();
+
+      ['loadedmetadata', 'canplay', 'canplaythrough'].forEach((evt) => {
+        realAudio.addEventListener(evt, () => {
+          if (!userManuallyMuted && (realAudio.paused || realAudio.muted)) {
+            tryStartBgmAutoplay();
+          }
+        }, { once: true });
+      });
+
+      ['pageshow', 'focus'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (!userManuallyMuted && (realAudio.paused || realAudio.muted)) {
+            tryStartBgmAutoplay();
+          }
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !userManuallyMuted && (realAudio.paused || realAudio.muted)) {
+          tryStartBgmAutoplay();
+        }
+      });
+
+      let attempts = 0;
+      bgmRetryTimer = setInterval(() => {
+        attempts += 1;
+        if (userManuallyMuted || (!realAudio.paused && !realAudio.muted) || attempts >= 8) {
+          clearInterval(bgmRetryTimer);
+          bgmRetryTimer = null;
+          return;
+        }
+        tryStartBgmAutoplay();
+      }, 250);
+    }
+
+    function toggleBgm() {
+      const realAudio = document.getElementById('realBgmAudio');
+      if (!realAudio) return;
+
+      if (realAudio.paused || realAudio.muted) {
+        userManuallyMuted = false;
+        detachBgmUnlockListeners();
+        unlockWebAudioContext();
+        realAudio.muted = false;
+        realAudio.volume = 0.7;
+        realAudio.play()
+          .then(() => {
+            syncBgmUI(true);
+            showToast('배경음악이 재생됩니다.');
+          })
+          .catch(() => {
+            syncBgmUI(false);
+            showToast('assets/bgm.mp3 파일을 업로드하면 배경음악이 재생됩니다.');
+          });
+      } else {
+        userManuallyMuted = true;
+        detachBgmUnlockListeners();
+        realAudio.pause();
+        syncBgmUI(false);
+        showToast('배경음악이 꺼졌습니다.');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       10. 공유하기 & 클립보드 복사 & 토스트 알림
+       -------------------------------------------------------------------------- */
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '클립보드에 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyVenueAddress() {
+      copyText(WEDDING_CONFIG.venue.address, '예식장 주소가 복사되었습니다.');
+    }
+
+    function shareInvitation() {
+      const shareData = {
+        title: `${WEDDING_CONFIG.groom.fullName} ♥ ${WEDDING_CONFIG.bride.fullName} 결혼식에 초대합니다`,
+        text: `${WEDDING_CONFIG.venue.name} | ${WEDDING_CONFIG.dateDisplayHero}`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        copyText(window.location.href, '청첩장 링크가 클립보드에 복사되었습니다.');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    initDefaultBgm();
+    window.addEventListener('DOMContentLoaded', initWeddingPage);
+  </script>
+</body>
+</html>
