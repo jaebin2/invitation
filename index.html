@@ -575,6 +575,7 @@
         story03: { path: "assets/story-03.png", label: "assets/story-03.png" },
         naverMap: { path: "assets/naver-map.png", label: "assets/naver-map.png" },
         betweenPhoto: { path: "assets/rsvp-between.jpg", label: "assets/rsvp-between.jpg" },
+        thxOverlay: { path: "assets/thx.png", label: "assets/thx.png" },
         gallery: [
           { path: "assets/gallery-01.jpg", caption: "01" },
           { path: "assets/gallery-02.jpg", caption: "02" },
@@ -950,7 +951,7 @@
 
           <!-- 업로드 상태 및 비공개 안내 문구 (사진 썸네일은 페이지에 표시하지 않음) -->
           <p id="guestSnapStatusNote" class="mt-3.5 font-dodum text-[11.5px] text-subtleInk">
-            전달된 사진은 페이지에 공개되지 않고 신랑·신부에게만 안전하게 전달됩니다.
+            <!-- 전달된 사진은 페이지에 공개되지 않고 신랑·신부에게만 안전하게 전달됩니다. -->
           </p>
         </div>
       </section>
@@ -1139,6 +1140,20 @@
               </svg>
               <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">PHOTO</span>
               <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/rsvp-between.jpg</span>
+            </div>
+
+            <!-- assets/thx.png 오버레이 -->
+            <div class="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none select-none">
+              <img id="thxOverlayImg" alt="Thank you 오버레이"
+                onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                onerror="this.style.display='none';"
+                style="opacity: 0;"
+                class="w-[72%] max-w-[290px] h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-transform duration-700 group-hover:scale-[1.03]" />
+              <button type="button"
+                onclick="event.stopPropagation(); triggerSlotPhotoUpload('thxOverlayImg');"
+                class="slot-guide-hint pointer-events-auto absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-dashed border-hairline shadow-2xs font-mono text-[9.5px] text-mutedInk">
+                + assets/thx.png
+              </button>
             </div>
           </div>
         </div>
@@ -1661,6 +1676,7 @@
       bindCleanPhotoSlot('storyImg03', cfg.assets.story03.path);
       bindCleanPhotoSlot('naverMapImg', cfg.assets.naverMap.path);
       bindCleanPhotoSlot('betweenRsvpGuestbookImg', cfg.assets.betweenPhoto.path);
+      bindCleanPhotoSlot('thxOverlayImg', cfg.assets.thxOverlay.path);
 
       renderSingleSlideGallery();
       renderCalendar();
