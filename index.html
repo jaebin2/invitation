@@ -489,16 +489,16 @@
         hall: "",
         address: "서울특별시 강남구 봉은사로 139",
         tel: _d([106, 105, 113, 107, 106, 109, 111, 113, 111, 110, 106, 107]),
-        naverMapUrl: "https://map.naver.com/v5/search/%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94",
-        kakaoMapUrl: "https://map.kakao.com/link/map/%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94,37.50656,127.03152",
+        naverMapUrl: "https://map.naver.com/p/directions/-/3zjPVg,2AJwDo,%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%20%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94,11655597,PLACE_POI/-/transit?c=15.00,0,0,0,dh",
+        kakaoMapUrl: "https://map.kakao.com/link/to/%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%A8%EC%8A%A4%ED%84%B4%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4%EA%B0%95%EB%82%A8%ED%98%B8%ED%85%94,37.50656,127.03152",
         transport: {
           subway: [
-            "9호선 · 신분당선 신논현역\n3번 또는 4번 출구 도보 약 5분",
-            "9호선 언주역\n8번 출구 도보 약 5분"
+            "9호선 · 신분당선 신논현역\n3번 출구 도보 약 8분",
+            "9호선 언주역\n1번 출구 도보 약 4분"
           ],
           bus: [
-            "간선 141, 242, 3412\n지선 3422, 6411",
-            "'논현동고개' 또는 '신논현역 · 교보타워사거리'\n정류장 하차 후 도보 3~5분"
+            "간선 241, 361\n직행 9600",
+            "'삼정호텔앞 정류장'\n정류장 하차 후 도보 3~5분"
           ],
           parking: [
             "베스트웨스턴 프리미어 강남 호텔 내 주차장\n(하객 무료 주차 지원)",
@@ -528,8 +528,8 @@
         groom: [
           {
             role: "신랑",
-            bank: "은행명",
-            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            bank: "우리은행",
+            number: _d([107, 107, 108, 111, 115, 109, 109, 105, 112, 102, 108, 109, 106, 108, 106]),
             holder: _d([50990, 51191, 48660])
           },
           {
@@ -548,14 +548,14 @@
         bride: [
           {
             role: "신부",
-            bank: "은행명",
-            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            bank: "우리은행",
+            number: _d([107, 107, 108, 111, 115, 110, 111, 106, 112, 104, 98, 104, 108, 107, 106]),
             holder: _d([44570, 54862, 51612])
           },
           {
             role: "신부 어머니",
-            bank: "은행명",
-            number: _d([106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106, 107, 108, 112, 110, 106]),
+            bank: "우리은행",
+            number: _d([106, 111, 101, 112, 108, 99, 108, 104, 104, 111, 119, 107, 110, 112, 110, 106, 106]),
             holder: _d([51070, 54879])
           }
         ]
@@ -573,7 +573,7 @@
         story01: { path: "assets/story-01.jpg", label: "assets/story-01.jpg" },
         story02: { path: "assets/story-02.jpg", label: "assets/story-02.jpg" },
         story03: { path: "assets/story-03.png", label: "assets/story-03.png" },
-        naverMap: { path: "assets/naver-map.png", label: "assets/naver-map.png" },
+        naverMap: { path: "assets/map.png", label: "assets/map.png" },
         betweenPhoto: { path: "assets/rsvp-between.jpg", label: "assets/rsvp-between.jpg" },
         thxOverlay: { path: "assets/thx.png", label: "assets/thx.png" },
         gallery: [
@@ -1084,7 +1084,7 @@
               </svg>
               <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">NAVER MAP IMAGE</span>
               <span class="text-[11px] text-mutedInk mt-1">네이버 지도 캡쳐 이미지를 넣어주세요</span>
-              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/naver-map.png</span>
+              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/map.png</span>
             </div>
 
             <span id="naverMapZoomBadge"
@@ -1143,12 +1143,12 @@
             </div>
 
             <!-- assets/thx.png 오버레이 -->
-            <div class="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none select-none">
+            <div class="absolute inset-0 z-20 pointer-events-none select-none">
               <img id="thxOverlayImg" alt="Thank you 오버레이"
                 onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
                 onerror="this.style.display='none';"
                 style="opacity: 0;"
-                class="w-[72%] max-w-[290px] h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-transform duration-700 group-hover:scale-[1.03]" />
+                class="absolute top-[80%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[72%] max-w-[290px] h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-transform duration-700 group-hover:scale-[1.03]" />
               <button type="button"
                 onclick="event.stopPropagation(); triggerSlotPhotoUpload('thxOverlayImg');"
                 class="slot-guide-hint pointer-events-auto absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-dashed border-hairline shadow-2xs font-mono text-[9.5px] text-mutedInk">
