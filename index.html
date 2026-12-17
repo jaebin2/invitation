@@ -219,15 +219,6 @@
       }
     }
 
-    /* 에셋 가이드 토글 */
-    .slot-guide-hint {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    body.show-asset-guide .slot-guide-hint {
-      opacity: 1;
-    }
-
     /* BGM 음파 애니메이션 */
     @keyframes soundWave {
       0%, 100% { transform: scaleY(0.35); }
@@ -432,9 +423,6 @@
     const _d = (arr) => String.fromCharCode(...arr.map((v, i) => v ^ (0x5A + (i % 5))));
 
     const WEDDING_CONFIG = {
-      // 실제 사진 업로드 후 false로 변경하면 빈 프레임 파일명 힌트가 숨겨집니다.
-      SHOW_ASSET_GUIDE: true,
-
       // 예식 일시 (2027년 3월 28일 일요일 오후 12시)
       weddingDateISO: "2027-03-28T12:00:00+09:00",
       dateDisplayKo: "2027년 3월 28일 일요일 오후 12시",
@@ -607,12 +595,7 @@
            ====================================================================== -->
       <section id="sec-hero" class="bg-mytemp-gray relative pb-16 text-center overflow-hidden">
         <!-- 상단 미니멀 플로팅 컨트롤 -->
-        <div class="sticky top-0 z-40 flex items-center justify-between px-4 py-3 pointer-events-none">
-          <button id="guideToggleBtn" type="button" onclick="toggleAssetGuide()"
-            class="pointer-events-auto px-2.5 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-hairline text-[10px] tracking-[0.04em] text-mutedInk transition shadow-2xs">
-            가이드 ON
-          </button>
-
+        <div class="sticky top-0 z-40 flex items-center justify-end px-4 py-3 pointer-events-none">
           <button id="bgmToggleBtn" type="button" onclick="toggleBgm()" aria-label="배경음악 재생 및 일시정지"
             class="pointer-events-auto bgm-paused flex items-center gap-1.5 px-3 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-hairline text-ink text-[10px] font-en tracking-[0.14em] transition active:scale-95 shadow-2xs">
             <span class="flex items-end gap-[2px] h-2.5 w-2.5" aria-hidden="true">
@@ -722,8 +705,7 @@
               <p class="text-[18px] sm:text-[20px] mt-3 rotate-3 tracking-wider">getting</p>
             </div>
 
-            <div onclick="triggerSlotPhotoUpload('coupleIntroImg')"
-              class="force-light-white group relative w-[186px] sm:w-[202px] shrink-0 bg-white p-2.5 pb-8 shadow-[0_8px_22px_rgba(0,0,0,0.06)] border border-hairline cursor-pointer transition hover:-translate-y-0.5">
+            <div class="force-light-white group relative w-[186px] sm:w-[202px] shrink-0 bg-white p-2.5 pb-8 shadow-[0_8px_22px_rgba(0,0,0,0.06)] border border-hairline transition hover:-translate-y-0.5">
               <div class="relative w-full aspect-[4/4.6] bg-slotGray rounded-[16px] overflow-hidden flex flex-col items-center justify-center">
                 <img id="coupleIntroImg" alt="폴라로이드 커플 사진"
                   onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
@@ -735,7 +717,6 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
                   <span class="font-en text-[10px] tracking-[0.18em] uppercase">POLAROID</span>
-                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-1">couple-intro.jpg</span>
                 </div>
               </div>
             </div>
@@ -751,7 +732,7 @@
           <!-- 스토리 컷 #1 -->
           <div class="reveal-up stagger-1 relative w-full">
             <div class="relative z-20 w-[80%] sm:w-[80%] mr-auto -mb-[116px] sm:-mb-[128px] pl-5 sm:pl-6 flex flex-col items-start gap-0 text-left">
-              <div onclick="triggerSlotPhotoUpload('storyMImg01')" class="relative w-full cursor-pointer flex flex-col items-start justify-center">
+              <div class="relative w-full flex flex-col items-start justify-center">
                 <img id="storyMImg01" alt="힘든 날엔 편히 기댈 수 있는 사람이 되고,"
                   onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
                   onerror="this.style.display='none';"
@@ -759,11 +740,10 @@
                   class="w-full h-auto -mt-2 -mb-6 sm:-mb-7 object-contain object-left block select-none" />
                 <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
                   <span class="font-handKo text-[14px] text-bodyInk">힘든 날엔 편히 기댈 수 있는 사람이 되고,</span>
-                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-01.png</span>
                 </div>
               </div>
 
-              <div onclick="triggerSlotPhotoUpload('storyMImg02')" class="relative w-full cursor-pointer flex flex-col items-start justify-center">
+              <div class="relative w-full flex flex-col items-start justify-center">
                 <img id="storyMImg02" alt="기쁜 날엔 누구보다 크게 함께 웃어줄게"
                   onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
                   onerror="this.style.display='none';"
@@ -771,14 +751,12 @@
                   class="w-full h-auto -mt-6 sm:-mt-7 -mb-2 object-contain object-left block select-none" />
                 <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
                   <span class="font-handKo text-[14px] text-bodyInk">기쁜 날엔 누구보다 크게 함께 웃어줄게</span>
-                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-02.png</span>
                 </div>
               </div>
             </div>
 
-            <div onclick="triggerSlotPhotoUpload('storyImg01')"
-              id="storySlotBox01"
-              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+            <div id="storySlotBox01"
+              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden flex flex-col items-center justify-center transition">
               <img id="storyImg01" alt="스토리 사진 1"
                 onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox01').classList.remove('border-y', 'border-dashed', 'border-hairline');"
                 onerror="this.style.display='none';"
@@ -789,7 +767,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 <span class="font-en text-[10px] tracking-[0.18em] uppercase">STORY PHOTO 01</span>
-                <span class="slot-guide-hint font-mono text-[9px] text-mutedInk mt-0.5">assets/story-01.jpg</span>
               </div>
               <div class="story-feather-edge-top absolute inset-x-0 top-0 h-14 pointer-events-none"></div>
               <div class="story-feather-edge-bottom absolute inset-x-0 bottom-0 h-14 pointer-events-none"></div>
@@ -799,7 +776,7 @@
           <!-- 스토리 컷 #2 -->
           <div class="reveal-up stagger-2 relative w-full">
             <div class="relative z-20 w-[100%] sm:w-[100%] ml-auto -mb-[96px] sm:-mb-[106px] pr-1 sm:pr-1 text-right">
-              <div onclick="triggerSlotPhotoUpload('storyMImg03')" class="relative w-full cursor-pointer flex flex-col items-end justify-center">
+              <div class="relative w-full flex flex-col items-end justify-center">
                 <img id="storyMImg03" alt="둘이 함께라면 어떤 날도 재미있는 모험일거야! 오래오래 즐겁게 살자 사랑해!"
                   onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
                   onerror="this.style.display='none';"
@@ -807,14 +784,12 @@
                   class="w-full h-auto object-contain object-right block select-none" />
                 <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-end justify-center text-subtleInk select-none text-right">
                   <span class="font-handKo text-[14px] text-bodyInk leading-relaxed">둘이 함께라면 어떤 날도 재미있는 모험일거야!<br />오래오래 즐겁게 살자 사랑해!</span>
-                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-03.png</span>
                 </div>
               </div>
             </div>
 
-            <div onclick="triggerSlotPhotoUpload('storyImg02')"
-              id="storySlotBox02"
-              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+            <div id="storySlotBox02"
+              class="group relative z-10 w-full border-y border-dashed border-hairline overflow-hidden flex flex-col items-center justify-center transition">
               <img id="storyImg02" alt="스토리 사진 2"
                 onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox02').classList.remove('border-y', 'border-dashed', 'border-hairline');"
                 onerror="this.style.display='none';"
@@ -825,7 +800,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 <span class="font-en text-[10px] tracking-[0.18em] uppercase">STORY PHOTO 02</span>
-                <span class="slot-guide-hint font-mono text-[9px] text-mutedInk mt-0.5">assets/story-02.jpg</span>
               </div>
               <div class="story-feather-edge-top absolute inset-x-0 top-0 h-14 pointer-events-none"></div>
               <div class="story-feather-edge-bottom absolute inset-x-0 bottom-0 h-14 pointer-events-none"></div>
@@ -835,9 +809,8 @@
           <!-- 스토리 컷 #3 (story_m-04 반시계 방향 회전, story-03 가운데 정렬) -->
           <div class="reveal-up stagger-3 relative w-full">
             <div class="relative z-20 w-[64%] sm:w-[64%] mr-auto -mb-5 sm:-mb-6 pl-5 sm:pl-6 text-left">
-              <div onclick="triggerSlotPhotoUpload('storyMImg04')"
-                style="transform: rotate(-20deg); transform-origin: center;"
-                class="relative w-full cursor-pointer flex flex-col items-start justify-center -rotate-[30deg] origin-center">
+              <div style="transform: rotate(-20deg); transform-origin: center;"
+                class="relative w-full flex flex-col items-start justify-center -rotate-[30deg] origin-center">
                 <img id="storyMImg04" alt="스토리 말풍선 4"
                   onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
                   onerror="this.style.display='none';"
@@ -845,14 +818,12 @@
                   class="w-full h-auto object-contain object-left block select-none" />
                 <div class="w-full py-2 px-2.5 bg-paperGray/80 border border-dashed border-hairline rounded-lg flex flex-col items-start justify-center text-subtleInk select-none text-left">
                   <span class="font-en text-[10px] tracking-[0.16em] uppercase text-bodyInk">STORY MESSAGE 04</span>
-                  <span class="slot-guide-hint font-mono text-[8.5px] text-mutedInk mt-0.5">assets/story_m-04.png</span>
                 </div>
               </div>
             </div>
 
-            <div onclick="triggerSlotPhotoUpload('storyImg03')"
-              id="storySlotBox03"
-              class="group relative z-10 w-[30%] mx-auto border border-dashed border-hairline rounded-lg overflow-hidden cursor-pointer flex flex-col items-center justify-center transition">
+            <div id="storySlotBox03"
+              class="group relative z-10 w-[30%] mx-auto border border-dashed border-hairline rounded-lg overflow-hidden flex flex-col items-center justify-center transition">
               <img id="storyImg03" alt="스토리 사진 3"
                 onload="this.style.position='static'; this.style.pointerEvents='auto'; this.style.opacity='1'; this.nextElementSibling.style.display='none'; document.getElementById('storySlotBox03').classList.remove('border', 'border-y', 'border-dashed', 'border-hairline');"
                 onerror="this.style.display='none';"
@@ -863,7 +834,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 <span class="font-en text-[9px] tracking-[0.14em] uppercase">STORY 03</span>
-                <span class="slot-guide-hint font-mono text-[8px] text-mutedInk mt-0.5">assets/story-03.png</span>
               </div>
             </div>
           </div>
@@ -1083,8 +1053,6 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
               </svg>
               <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">NAVER MAP IMAGE</span>
-              <span class="text-[11px] text-mutedInk mt-1">네이버 지도 캡쳐 이미지를 넣어주세요</span>
-              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/map.png</span>
             </div>
 
             <span id="naverMapZoomBadge"
@@ -1127,8 +1095,7 @@
       <section id="sec-guestbook-wrap" class="force-light-white bg-paperWhite pb-16 text-center">
         <!-- 풀블리드 웨딩 스냅 사진 -->
         <div class="reveal-scale w-full mb-14">
-          <div onclick="triggerSlotPhotoUpload('betweenRsvpGuestbookImg')"
-            class="group relative w-full aspect-[4/3] bg-paperGray overflow-hidden cursor-pointer flex flex-col items-center justify-center">
+          <div class="group relative w-full aspect-[4/3] bg-paperGray overflow-hidden flex flex-col items-center justify-center">
             <img id="betweenRsvpGuestbookImg" alt="웨딩 스냅 사진"
               onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
               onerror="this.style.display='none';"
@@ -1139,21 +1106,15 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
               <span class="font-en text-[10.5px] tracking-[0.2em] uppercase">PHOTO</span>
-              <span class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-1">assets/rsvp-between.jpg</span>
             </div>
 
             <!-- assets/thx.png 오버레이 -->
             <div class="absolute inset-0 z-20 pointer-events-none select-none">
               <img id="thxOverlayImg" alt="Thank you 오버레이"
-                onload="this.style.opacity='1'; this.nextElementSibling.style.display='none';"
+                onload="this.style.opacity='1';"
                 onerror="this.style.display='none';"
                 style="opacity: 0;"
                 class="absolute top-[80%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[72%] max-w-[290px] h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.14)] transition-transform duration-700 group-hover:scale-[1.03]" />
-              <button type="button"
-                onclick="event.stopPropagation(); triggerSlotPhotoUpload('thxOverlayImg');"
-                class="slot-guide-hint pointer-events-auto absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-paperWhite/90 hover:bg-paperWhite border border-dashed border-hairline shadow-2xs font-mono text-[9.5px] text-mutedInk">
-                + assets/thx.png
-              </button>
             </div>
           </div>
         </div>
@@ -1198,8 +1159,6 @@
             </button>
           </div>
 
-          <!-- Firebase 연결 상태 가이드 힌트 (가이드 ON일 때만 표시) -->
-          <p id="guestbookModeHint" class="slot-guide-hint font-mono text-[9.5px] text-mutedInk mt-3"></p>
         </div>
       </section>
 
@@ -1283,9 +1242,6 @@
 
     </main>
   </div>
-
-  <!-- 개별 사진 슬롯 클릭 시 로컬 사진 선택 인풋 -->
-  <input id="slotPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleSlotPhotoSelected(this.files[0])" />
 
   <!-- '사진 공유하기' 다중 사진 선택 인풋 -->
   <input id="guestSnapInput" type="file" accept="image/*" multiple class="hidden" onchange="handleGuestSnapsSelected(this.files)" />
@@ -1431,15 +1387,7 @@
     <div id="lightboxTouchArea" class="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden">
       <img id="lightboxImg" src="" alt="갤러리 확대 보기" class="w-full h-full object-contain" />
       <div id="lightboxEmptyState" class="hidden flex-col items-center justify-center text-white/60 px-6 text-center">
-        <span id="lightboxEmptyLabel" class="font-en text-xs tracking-[0.2em] uppercase mb-2">GALLERY 01</span>
-        <p class="text-xs text-white/50 mb-4">assets/gallery-01.jpg 업로드 시 표시됩니다</p>
-        <button type="button" onclick="triggerSlotPhotoUpload('galImg_' + currentPhotoIdx)"
-          class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
-          <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          <span>사진 불러오기 (미리보기)</span>
-        </button>
+        <span id="lightboxEmptyLabel" class="font-en text-xs tracking-[0.2em] uppercase">GALLERY 01</span>
       </div>
 
       <!-- 좌우 이동 투명 버튼 -->
@@ -1623,11 +1571,6 @@
     function initWeddingPage() {
       const cfg = WEDDING_CONFIG;
 
-      if (cfg.SHOW_ASSET_GUIDE) {
-        document.body.classList.add('show-asset-guide');
-      }
-      updateGuideToggleUI();
-
       initHeroAnimations();
 
       document.title = `${cfg.groom.fullName} ♥ ${cfg.bride.fullName} 결혼식에 초대합니다`;
@@ -1769,89 +1712,18 @@
     }
 
     /* --------------------------------------------------------------------------
-       2.5. 빈 사진 슬롯 바인딩 & 하객스냅 비공개 Google Drive 업로드
+       2.5. 사진 슬롯 바인딩 & 하객스냅 비공개 Google Drive 업로드
        -------------------------------------------------------------------------- */
-    let activeTargetSlotId = null;
-    const slotObjectUrls = {};
-
     function bindCleanPhotoSlot(imgId, assetPath) {
       const imgEl = document.getElementById(imgId);
       if (!imgEl) return;
       imgEl.src = assetPath;
     }
 
-    function triggerSlotPhotoUpload(imgId) {
-      activeTargetSlotId = imgId;
-      const input = document.getElementById('slotPhotoInput');
-      if (input) {
-        input.value = '';
-        input.click();
-      }
-    }
-
-    function handleSlotPhotoSelected(file) {
-      if (!file || !activeTargetSlotId) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('이미지 파일을 선택해 주세요.');
-        return;
-      }
-      if (slotObjectUrls[activeTargetSlotId]) {
-        URL.revokeObjectURL(slotObjectUrls[activeTargetSlotId]);
-      }
-      const url = URL.createObjectURL(file);
-      slotObjectUrls[activeTargetSlotId] = url;
-
-      const imgEl = document.getElementById(activeTargetSlotId);
-      if (imgEl) {
-        imgEl.dataset.hasPhoto = 'true';
-        imgEl.src = url;
-        imgEl.style.display = 'block';
-        imgEl.style.opacity = '1';
-        if (imgEl.nextElementSibling) {
-          imgEl.nextElementSibling.style.display = 'none';
-        }
-      }
-
-      if (activeTargetSlotId === 'storyImg01' || activeTargetSlotId === 'storyImg02' || activeTargetSlotId === 'storyImg03') {
-        imgEl.style.position = 'static';
-        imgEl.style.pointerEvents = 'auto';
-        const boxNum = activeTargetSlotId.slice(-2);
-        const boxEl = document.getElementById('storySlotBox' + boxNum);
-        if (boxEl) boxEl.classList.remove('border', 'border-y', 'border-dashed', 'border-hairline');
-      }
-
-      if (activeTargetSlotId === 'naverMapImg') {
-        const badge = document.getElementById('naverMapZoomBadge');
-        if (badge) badge.classList.remove('hidden');
-      }
-
-      if (activeTargetSlotId.startsWith('galImg_')) {
-        const gIdx = activeTargetSlotId.replace('galImg_', '');
-        const thumbMini = document.getElementById(`galThumbMini_${gIdx}`);
-        if (thumbMini) {
-          thumbMini.src = url;
-          thumbMini.style.display = 'block';
-          thumbMini.style.opacity = '1';
-          if (thumbMini.nextElementSibling) {
-            thumbMini.nextElementSibling.style.display = 'none';
-          }
-        }
-      }
-
-      const modal = document.getElementById('lightboxModal');
-      if (modal && !modal.classList.contains('hidden')) {
-        updateLightboxView();
-      }
-
-      showToast('선택한 사진이 프레임에 적용되었습니다.');
-    }
-
     function handleNaverMapClick() {
       const imgEl = document.getElementById('naverMapImg');
       if (imgEl && imgEl.dataset.hasPhoto === 'true' && imgEl.src) {
         openMapZoomModal(imgEl.src);
-      } else {
-        triggerSlotPhotoUpload('naverMapImg');
       }
     }
 
@@ -2021,24 +1893,6 @@
     }
 
     /* --------------------------------------------------------------------------
-       4. 가이드 토글
-       -------------------------------------------------------------------------- */
-    function toggleAssetGuide() {
-      document.body.classList.toggle('show-asset-guide');
-      updateGuideToggleUI();
-      const isOn = document.body.classList.contains('show-asset-guide');
-      showToast(isOn ? '사진 파일명 가이드가 표시됩니다.' : '가이드가 숨겨졌습니다.');
-    }
-
-    function updateGuideToggleUI() {
-      const isOn = document.body.classList.contains('show-asset-guide');
-      const btn = document.getElementById('guideToggleBtn');
-      if (btn) {
-        btn.textContent = isOn ? '가이드 ON' : '가이드 OFF';
-      }
-    }
-
-    /* --------------------------------------------------------------------------
        5. 2027년 3월 캘린더 & 실시간 D-Day 카운트다운
        -------------------------------------------------------------------------- */
     function renderCalendar() {
@@ -2135,7 +1989,6 @@
       thumbsContainer.innerHTML = '';
 
       items.forEach((item, idx) => {
-        const cleanFileName = item.path.replace('assets/', '');
         const slide = document.createElement('div');
         slide.className = 'relative w-full h-full shrink-0 flex flex-col items-center justify-center cursor-pointer bg-paperGray';
         slide.onclick = () => openLightbox(idx);
@@ -2151,14 +2004,6 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
             </svg>
             <span class="font-en text-[11px] tracking-[0.22em] uppercase">GALLERY ${String(idx + 1).padStart(2, '0')}</span>
-            <span class="slot-guide-hint font-mono text-[10px] text-mutedInk mt-1">assets/${cleanFileName}</span>
-            <button type="button" onclick="event.stopPropagation(); triggerSlotPhotoUpload('galImg_${idx}');"
-              class="mt-3 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full border border-hairline bg-paperWhite hover:bg-paperGray text-[12px] font-sansKr font-normal tracking-[0.03em] text-bodyInk transition active:scale-95">
-              <svg class="w-3.5 h-3.5 text-mutedInk shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-              <span>사진 넣기 (테스트)</span>
-            </button>
           </div>
         `;
         track.appendChild(slide);
@@ -2437,7 +2282,6 @@
 
     function initGuestbook() {
       const fbCfg = WEDDING_CONFIG.firebaseConfig;
-      const hintEl = document.getElementById('guestbookModeHint');
 
       if (isValidFirebaseConfig(fbCfg) && typeof firebase !== 'undefined') {
         try {
@@ -2446,10 +2290,6 @@
           }
           guestbookDb = firebase.firestore();
           isFirebaseLive = true;
-
-          if (hintEl) {
-            hintEl.textContent = 'Firebase Firestore 실시간 공유 방명록 연결됨';
-          }
 
           // 익명 인증이 켜져 있는 경우 인증 완료 후 구독, 꺼져 있더라도 즉시 구독 진행
           if (typeof firebase.auth === 'function') {
@@ -2470,9 +2310,6 @@
       }
 
       isFirebaseLive = false;
-      if (hintEl) {
-        hintEl.textContent = 'Firebase 설정 전 미리보기 모드 (WEDDING_CONFIG.firebaseConfig 입력 시 실시간 공유)';
-      }
       loadLocalGuestbook();
       renderGuestbookList();
     }
@@ -3035,7 +2872,7 @@
           })
           .catch(() => {
             syncBgmUI(false);
-            showToast('assets/bgm.mp3 파일을 업로드하면 배경음악이 재생됩니다.');
+            showToast('배경음악을 재생할 수 없습니다.');
           });
       } else {
         userManuallyMuted = true;
